@@ -79,9 +79,10 @@
     background: #bbb; color: #fff; font-size: 14px;
     display: flex; align-items: center; justify-content: center;
     overflow: hidden;
+    cursor: pointer;
   }
   .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .msg-row.me .avatar { background: #07c160; }
+  .msg-row.me .avatar { background: #07c160; cursor: default; }
 
   .avatar-time {
     margin-top: 4px;
@@ -110,6 +111,14 @@
     max-width: 100%;
   }
   .msg-row.me .bubble { background: #95ec69; }
+
+  .pat-tip {
+    font-size: 12px;
+    color: #999;
+    text-align: center;
+    margin: 4px 0 12px;
+    width: 100%;
+  }
 
   .rp-card {
     width: 205px;
@@ -228,14 +237,11 @@
     width: 100%; border: 1px solid #ddd; border-radius: 6px;
     padding: 10px; font-size: 14px; background: #fff;
   }
-  .panel-box textarea { height: 130px; resize: vertical; }
+  .panel-box textarea { height: 120px; resize: vertical; }
 
   .row2 { display: flex; gap: 10px; }
   .row2 > div { flex: 1; }
   .row2 input, .row2 select { width: 100%; }
-  .row3 { display: flex; gap: 8px; }
-  .row3 > div { flex: 1; }
-  .row3 input { width: 100%; }
 
   .group-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
   .group-row select { flex: 1; }
@@ -338,43 +344,111 @@
 
     <label>回复时间范围（单位：秒 或 分）</label>
     <div class="row2">
-      <div><input type="text" id="minDelayInput" placeholder="例如 1秒"></div>
-      <div><input type="text" id="maxDelayInput" placeholder="例如 2分"></div>
+      <div>
+        <label>最短回复时间</label>
+        <input type="text" id="minDelayInput" placeholder="例如 1秒">
+      </div>
+      <div>
+        <label>最长回复时间</label>
+        <input type="text" id="maxDelayInput" placeholder="例如 2分">
+      </div>
     </div>
 
     <label>一次回复条数范围</label>
     <div class="row2">
-      <div><input type="number" id="minCountInput" placeholder="最少几条"></div>
-      <div><input type="number" id="maxCountInput" placeholder="最多几条"></div>
+      <div>
+        <label>最少回复条数</label>
+        <input type="number" id="minCountInput" placeholder="最少几条">
+      </div>
+      <div>
+        <label>最多回复条数</label>
+        <input type="number" id="maxCountInput" placeholder="最多几条">
+      </div>
     </div>
 
     <label>TA 主动发消息</label>
     <div class="row2">
       <div>
+        <label>主动发消息开关</label>
         <select id="activeEnable">
           <option value="1">开启</option>
           <option value="0">关闭</option>
         </select>
       </div>
-      <div><input type="number" id="activeProb" placeholder="概率 %"></div>
-    </div>
-    <div class="row3" style="margin-top:8px;">
-      <div><input type="text" id="activeMinDelay" placeholder="最短 如 10秒"></div>
-      <div><input type="text" id="activeMaxDelay" placeholder="最长 如 5分"></div>
+      <div>
+        <label>主动发消息概率（%）</label>
+        <input type="number" id="activeProb" placeholder="例如 30">
+      </div>
     </div>
     <div class="row2" style="margin-top:8px;">
-      <div><input type="number" id="activeMinCount" placeholder="最少条数"></div>
-      <div><input type="number" id="activeMaxCount" placeholder="最多条数"></div>
+      <div>
+        <label>最短间隔时间</label>
+        <input type="text" id="activeMinDelay" placeholder="例如 10秒">
+      </div>
+      <div>
+        <label>最长间隔时间</label>
+        <input type="text" id="activeMaxDelay" placeholder="例如 5分">
+      </div>
+    </div>
+    <div class="row2" style="margin-top:8px;">
+      <div>
+        <label>主动消息最少条数</label>
+        <input type="number" id="activeMinCount" placeholder="最少几条">
+      </div>
+      <div>
+        <label>主动消息最多条数</label>
+        <input type="number" id="activeMaxCount" placeholder="最多几条">
+      </div>
     </div>
 
     <label>TA 红包设置</label>
     <div class="row2">
-      <div><input type="number" id="rpProb" placeholder="TA 发红包概率 %"></div>
-      <div><input type="number" id="rpReturnProb" placeholder="TA 退回红包概率 %"></div>
+      <div>
+        <label>TA 领取我发的红包概率（%）</label>
+        <input type="number" id="rpProb" placeholder="例如 50">
+      </div>
+      <div>
+        <label>TA 退回我发的红包概率（%）</label>
+        <input type="number" id="rpReturnProb" placeholder="例如 30">
+      </div>
     </div>
     <div class="row2" style="margin-top:8px;">
-      <div><input type="number" id="rpBlessMin" placeholder="祝福语最少条"></div>
-      <div><input type="number" id="rpBlessMax" placeholder="祝福语最多条"></div>
+      <div>
+        <label>TA 主动发红包概率（%）</label>
+        <input type="number" id="rpTaSendProb" placeholder="例如 30">
+      </div>
+    </div>
+    <div class="row2" style="margin-top:8px;">
+      <div>
+        <label>祝福语最少抽几条</label>
+        <input type="number" id="rpBlessMin" placeholder="最少条数">
+      </div>
+      <div>
+        <label>祝福语最多抽几条</label>
+        <input type="number" id="rpBlessMax" placeholder="最多条数">
+      </div>
+    </div>
+
+    <label>拍一拍 / 表情设置</label>
+    <div class="row2">
+      <div>
+        <label>回复夹带拍一拍概率（%）</label>
+        <input type="number" id="patProb" placeholder="例如 5">
+      </div>
+      <div>
+        <label>回复夹带 emoji 概率（%）</label>
+        <input type="number" id="emojiProb" placeholder="例如 5">
+      </div>
+    </div>
+    <div class="row2" style="margin-top:8px;">
+      <div>
+        <label>回复夹带颜文字概率（%）</label>
+        <input type="number" id="kaomojiProb" placeholder="例如 5">
+      </div>
+      <div>
+        <label>emoji / 颜文字最多夹带条数</label>
+        <input type="number" id="emojiMaxCount" placeholder="例如 1">
+      </div>
     </div>
 
     <label>字卡分组</label>
@@ -387,6 +461,12 @@
 
     <label>当前分组的字卡（每行一张）</label>
     <textarea id="cardsInput"></textarea>
+
+    <label>当前分组的拍一拍字卡（每行一条）</label>
+    <textarea id="patInput"></textarea>
+
+    <label>当前分组的 emoji / 颜文字库（每行一条）</label>
+    <textarea id="emojiInput"></textarea>
 
     <div class="panel-actions">
       <button class="cancel" id="closePanel">取消</button>
@@ -429,7 +509,10 @@
   const STORAGE_ME_AVATAR = 'my_me_avatar_v1';
   const STORAGE_BG = 'my_bg_v1';
   const STORAGE_ACTIVE = 'my_active_cfg_v1';
-  const STORAGE_RP_CFG = 'my_rp_cfg_v1';
+  const STORAGE_RP_CFG = 'my_rp_cfg_v2';
+  const STORAGE_PAT_GROUPS = 'my_pat_groups_v1';
+  const STORAGE_EMOJI_GROUPS = 'my_emoji_groups_v1';
+  const STORAGE_EXTRA_CFG = 'my_extra_cfg_v1';
 
   const defaultCards = [
     "今天有没有想我？",
@@ -438,13 +521,33 @@
     "我一直在。"
   ];
 
+  const defaultPat = [
+    "拍了拍你的头",
+    "戳了戳你",
+    "揉了揉你的头发"
+  ];
+
+  const defaultEmoji = [
+    "😊",
+    "🥰",
+    "😂",
+    "🤔",
+    "😴",
+    "❤️"
+  ];
+
   let groups = JSON.parse(localStorage.getItem(STORAGE_CARDS_GROUPS) || 'null');
   if (!groups) {
     const oldCards = JSON.parse(localStorage.getItem(STORAGE_OLD_CARDS) || 'null') || defaultCards;
     groups = { '默认分组': oldCards };
   }
+  let patGroups = JSON.parse(localStorage.getItem(STORAGE_PAT_GROUPS) || 'null') || { '默认分组': defaultPat };
+  let emojiGroups = JSON.parse(localStorage.getItem(STORAGE_EMOJI_GROUPS) || 'null') || { '默认分组': defaultEmoji };
+
   let currentGroup = localStorage.getItem(STORAGE_CURRENT_GROUP) || Object.keys(groups)[0];
   if (!groups[currentGroup]) currentGroup = Object.keys(groups)[0];
+  if (!patGroups[currentGroup]) patGroups[currentGroup] = defaultPat.slice();
+  if (!emojiGroups[currentGroup]) emojiGroups[currentGroup] = defaultEmoji.slice();
 
   let chat = JSON.parse(localStorage.getItem(STORAGE_CHAT) || '[]');
   let title = localStorage.getItem(STORAGE_TITLE) || 'TA';
@@ -466,8 +569,16 @@
   let rpCfg = JSON.parse(localStorage.getItem(STORAGE_RP_CFG) || 'null') || {
     prob: 0,
     returnProb: 0,
+    taSendProb: 0,
     blessMin: 1,
     blessMax: 1
+  };
+
+  let extraCfg = JSON.parse(localStorage.getItem(STORAGE_EXTRA_CFG) || 'null') || {
+    patProb: 5,
+    emojiProb: 5,
+    kaomojiProb: 0,
+    emojiMaxCount: 1
   };
 
   chat.forEach(m => {
@@ -480,6 +591,8 @@
   const titleEl = document.getElementById('titleWrap');
   const panel = document.getElementById('panel');
   const cardsInput = document.getElementById('cardsInput');
+  const patInput = document.getElementById('patInput');
+  const emojiInput = document.getElementById('emojiInput');
   const titleInput = document.getElementById('titleInput');
   const minDelayInput = document.getElementById('minDelayInput');
   const maxDelayInput = document.getElementById('maxDelayInput');
@@ -501,13 +614,21 @@
   const activeMaxCount = document.getElementById('activeMaxCount');
   const rpProb = document.getElementById('rpProb');
   const rpReturnProb = document.getElementById('rpReturnProb');
+  const rpTaSendProb = document.getElementById('rpTaSendProb');
   const rpBlessMin = document.getElementById('rpBlessMin');
   const rpBlessMax = document.getElementById('rpBlessMax');
+
+  const patProb = document.getElementById('patProb');
+  const emojiProb = document.getElementById('emojiProb');
+  const kaomojiProb = document.getElementById('kaomojiProb');
+  const emojiMaxCount = document.getElementById('emojiMaxCount');
 
   titleEl.textContent = title;
 
   function saveAll() {
     localStorage.setItem(STORAGE_CARDS_GROUPS, JSON.stringify(groups));
+    localStorage.setItem(STORAGE_PAT_GROUPS, JSON.stringify(patGroups));
+    localStorage.setItem(STORAGE_EMOJI_GROUPS, JSON.stringify(emojiGroups));
     localStorage.setItem(STORAGE_CURRENT_GROUP, currentGroup);
     localStorage.setItem(STORAGE_CHAT, JSON.stringify(chat));
     localStorage.setItem(STORAGE_TITLE, title);
@@ -518,6 +639,7 @@
     localStorage.setItem(STORAGE_BG, bgImg);
     localStorage.setItem(STORAGE_ACTIVE, JSON.stringify(activeCfg));
     localStorage.setItem(STORAGE_RP_CFG, JSON.stringify(rpCfg));
+    localStorage.setItem(STORAGE_EXTRA_CFG, JSON.stringify(extraCfg));
   }
 
   function setPreview(el, src, fallbackText) {
@@ -593,6 +715,14 @@
   function render() {
     chatEl.innerHTML = '';
     chat.forEach(m => {
+      if (m.type === 'pat') {
+        const tip = document.createElement('div');
+        tip.className = 'pat-tip';
+        tip.textContent = `你${m.text || '拍了拍'} ${title}`;
+        chatEl.appendChild(tip);
+        return;
+      }
+
       const row = document.createElement('div');
       row.className = 'msg-row ' + (m.from === 'me' ? 'me' : '');
 
@@ -609,6 +739,10 @@
         avatar.appendChild(img);
       } else {
         avatar.textContent = m.from === 'me' ? '我' : title.slice(0, 1);
+      }
+
+      if (m.from === 'ta') {
+        avatar.onclick = () => doPat();
       }
 
       const timeEl = document.createElement('div');
@@ -726,9 +860,29 @@
     return groups[currentGroup] || [];
   }
 
+  function getPatCards() {
+    return patGroups[currentGroup] || [];
+  }
+
+  function getEmojiCards() {
+    return emojiGroups[currentGroup] || [];
+  }
+
   function randomCard() {
     const list = getCards();
     if (!list.length) return '（当前分组字卡是空的）';
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function randomPat() {
+    const list = getPatCards();
+    if (!list.length) return '拍了拍你';
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function randomEmoji() {
+    const list = getEmojiCards();
+    if (!list.length) return '😊';
     return list[Math.floor(Math.random() * list.length)];
   }
 
@@ -743,20 +897,22 @@
     return Math.random() * 100 < Number(prob || 0);
   }
 
-  // 对方处理我发的红包：按概率领取或退回
+  // 点击对方头像触发拍一拍
+  function doPat() {
+    const patText = randomPat();
+    pushMsg({ from: 'me', type: 'pat', text: patText });
+  }
+
+  // 对方处理我发的红包
   function settleMyRedPackets() {
     let changed = false;
     chat.forEach(m => {
       if (m.type === 'redpacket' && m.from === 'me' && m.status === 'pending') {
-        const pReturn = Number(rpCfg.returnProb || 0);
-        const pOpen = Number(rpCfg.prob || 0);
-
-        // 退回优先于领取，避免同时判定
-        if (chance(pReturn)) {
+        if (chance(rpCfg.returnProb)) {
           m.status = 'returned';
           m.returnedAt = Date.now();
           changed = true;
-        } else if (chance(pOpen)) {
+        } else if (chance(rpCfg.prob)) {
           m.status = 'opened';
           m.opened = true;
           m.openedAt = Date.now();
@@ -770,7 +926,7 @@
     }
   }
 
-  // 对方发红包：祝福语从字卡库随机抽几条
+  // 对方发红包
   function taSendRedPacket() {
     const minB = Math.max(1, Number(rpCfg.blessMin || 1));
     const maxB = Math.max(minB, Number(rpCfg.blessMax || minB));
@@ -782,6 +938,31 @@
     const bless = blessList.join(' / ');
     const amount = (Math.random() * 50 + 0.01).toFixed(2);
     pushMsg({ from: 'ta', type: 'redpacket', amount, bless });
+  }
+
+  // 生成对方的一条回复（可能夹带拍一拍/emoji）
+  function sendTaReply() {
+    markMyMessagesRead();
+
+    if (chance(extraCfg.patProb)) {
+      const p = randomPat();
+      const tip = document.createElement('div');
+      tip.className = 'pat-tip';
+      tip.textContent = `${title} ${p}`;
+      chatEl.appendChild(tip);
+      chat.push({ from: 'ta', type: 'pat', text: p, t: Date.now() });
+      saveAll();
+    }
+
+    const maxEmoji = Math.max(1, Number(extraCfg.emojiMaxCount || 1));
+    const addEmoji = chance(extraCfg.emojiProb) ? randInt(1, maxEmoji) : 0;
+    const addKaomoji = chance(extraCfg.kaomojiProb) ? randInt(1, maxEmoji) : 0;
+
+    let text = randomCard();
+    for (let i = 0; i < addEmoji; i++) text += ' ' + randomEmoji();
+    for (let i = 0; i < addKaomoji; i++) text += ' ' + randomEmoji();
+
+    pushMsg({ from: 'ta', type: 'text', text });
   }
 
   function sendMyMessage() {
@@ -797,19 +978,16 @@
       let sent = 0;
       const tick = () => {
         if (sent >= count) return;
-        markMyMessagesRead();
-        pushMsg({ from: 'ta', type: 'text', text: randomCard() });
+        sendTaReply();
         sent++;
         if (sent < count) setTimeout(tick, Math.max(300, Math.random() * 900));
       };
       tick();
 
-      // 对方处理我发的红包
       setTimeout(settleMyRedPackets, 1200);
     }, baseSec * 1000);
   }
 
-  // 对方主动发消息 / 主动发红包
   let activeTimer = null;
   function scheduleActive() {
     if (activeTimer) clearTimeout(activeTimer);
@@ -831,11 +1009,12 @@
         const tick = () => {
           if (sent >= count) return;
 
-          if (chance(rpCfg.prob)) {
+          if (chance(rpCfg.taSendProb)) {
             taSendRedPacket();
           } else {
-            pushMsg({ from: 'ta', type: 'text', text: randomCard() });
+            sendTaReply();
           }
+
           sent++;
           if (sent < count) setTimeout(tick, Math.max(300, Math.random() * 900));
         };
@@ -895,9 +1074,17 @@
     });
   }
 
+  function loadCurrentGroupInputs() {
+    cardsInput.value = (groups[currentGroup] || []).join('\n');
+    patInput.value = (patGroups[currentGroup] || []).join('\n');
+    emojiInput.value = (emojiGroups[currentGroup] || []).join('\n');
+  }
+
   groupSelect.addEventListener('change', () => {
     currentGroup = groupSelect.value;
-    cardsInput.value = (groups[currentGroup] || []).join('\n');
+    if (!patGroups[currentGroup]) patGroups[currentGroup] = defaultPat.slice();
+    if (!emojiGroups[currentGroup]) emojiGroups[currentGroup] = defaultEmoji.slice();
+    loadCurrentGroupInputs();
     localStorage.setItem(STORAGE_CURRENT_GROUP, currentGroup);
   });
 
@@ -908,9 +1095,11 @@
     if (!trimmed) return;
     if (groups[trimmed]) return alert('分组已存在');
     groups[trimmed] = [];
+    patGroups[trimmed] = defaultPat.slice();
+    emojiGroups[trimmed] = defaultEmoji.slice();
     currentGroup = trimmed;
     refreshGroupSelect();
-    cardsInput.value = '';
+    loadCurrentGroupInputs();
     saveAll();
   };
 
@@ -921,8 +1110,16 @@
     const trimmed = name.trim();
     if (!trimmed || trimmed === oldName) return;
     if (groups[trimmed]) return alert('分组已存在');
+
     groups[trimmed] = groups[oldName];
     delete groups[oldName];
+
+    patGroups[trimmed] = patGroups[oldName] || defaultPat.slice();
+    delete patGroups[oldName];
+
+    emojiGroups[trimmed] = emojiGroups[oldName] || defaultEmoji.slice();
+    delete emojiGroups[oldName];
+
     currentGroup = trimmed;
     refreshGroupSelect();
     saveAll();
@@ -932,9 +1129,11 @@
     if (Object.keys(groups).length <= 1) return alert('至少保留一个分组');
     if (!confirm(`确定删除分组「${currentGroup}」吗？`)) return;
     delete groups[currentGroup];
+    delete patGroups[currentGroup];
+    delete emojiGroups[currentGroup];
     currentGroup = Object.keys(groups)[0];
     refreshGroupSelect();
-    cardsInput.value = (groups[currentGroup] || []).join('\n');
+    loadCurrentGroupInputs();
     saveAll();
   };
 
@@ -954,11 +1153,17 @@
 
     rpProb.value = rpCfg.prob;
     rpReturnProb.value = rpCfg.returnProb;
+    rpTaSendProb.value = rpCfg.taSendProb;
     rpBlessMin.value = rpCfg.blessMin;
     rpBlessMax.value = rpCfg.blessMax;
 
+    patProb.value = extraCfg.patProb;
+    emojiProb.value = extraCfg.emojiProb;
+    kaomojiProb.value = extraCfg.kaomojiProb;
+    emojiMaxCount.value = extraCfg.emojiMaxCount;
+
     refreshGroupSelect();
-    cardsInput.value = (groups[currentGroup] || []).join('\n');
+    loadCurrentGroupInputs();
 
     setPreview(taAvatarPreview, taAvatar, title.slice(0, 1) || 'TA');
     setPreview(meAvatarPreview, meAvatar, '我');
@@ -976,6 +1181,8 @@
     const newMinCount = Number(minCountInput.value);
     const newMaxCount = Number(maxCountInput.value);
     const lines = cardsInput.value.split('\n').map(s => s.trim()).filter(Boolean);
+    const patLines = patInput.value.split('\n').map(s => s.trim()).filter(Boolean);
+    const emojiLines = emojiInput.value.split('\n').map(s => s.trim()).filter(Boolean);
 
     const aMinDelay = parseTimeText(activeMinDelay.value);
     const aMaxDelay = parseTimeText(activeMaxDelay.value);
@@ -992,6 +1199,8 @@
     delayRange = { min: newMinDelay, max: newMaxDelay };
     countRange = { min: newMinCount, max: newMaxCount };
     groups[currentGroup] = lines;
+    patGroups[currentGroup] = patLines.length ? patLines : defaultPat.slice();
+    emojiGroups[currentGroup] = emojiLines.length ? emojiLines : defaultEmoji.slice();
 
     activeCfg = {
       enabled: activeEnable.value === '1',
@@ -1005,8 +1214,16 @@
     rpCfg = {
       prob: Number(rpProb.value) || 0,
       returnProb: Number(rpReturnProb.value) || 0,
+      taSendProb: Number(rpTaSendProb.value) || 0,
       blessMin: Math.max(1, Number(rpBlessMin.value) || 1),
       blessMax: Math.max(1, Number(rpBlessMax.value) || 1)
+    };
+
+    extraCfg = {
+      patProb: Number(patProb.value) || 0,
+      emojiProb: Number(emojiProb.value) || 0,
+      kaomojiProb: Number(kaomojiProb.value) || 0,
+      emojiMaxCount: Math.max(1, Number(emojiMaxCount.value) || 1)
     };
 
     saveAll();
