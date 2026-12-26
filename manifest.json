@@ -1,5 +1,5 @@
 {
-  "name": "yani",
+  "name": "和 TA 的聊天",
   "short_name": "聊天",
   "start_url": "./",
   "scope": "./",
@@ -8,13 +8,13 @@
   "theme_color": "#ededed",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "./1798313336978.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./1798313336978.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
