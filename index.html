@@ -451,7 +451,7 @@
       </div>
     </div>
 
-    <label>字卡分组</label>
+    <label>字卡分组（只是分类，抽卡从全部分组里抽）</label>
     <div class="group-row">
       <select id="groupSelect"></select>
       <button class="mini-btn" id="addGroupBtn">新增</button>
@@ -459,13 +459,13 @@
       <button class="mini-btn danger-mini" id="delGroupBtn">删除</button>
     </div>
 
-    <label>当前分组的字卡（每行一张）</label>
+    <label>当前分组字卡（每行一张，全组共用抽取池）</label>
     <textarea id="cardsInput"></textarea>
 
-    <label>当前分组的拍一拍字卡（每行一条）</label>
+    <label>当前分组拍一拍字卡（每行一条，全组共用抽取池）</label>
     <textarea id="patInput"></textarea>
 
-    <label>当前分组的 emoji / 颜文字库（每行一条）</label>
+    <label>当前分组 emoji / 颜文字库（每行一条，全组共用抽取池）</label>
     <textarea id="emojiInput"></textarea>
 
     <div class="panel-actions">
@@ -712,13 +712,21 @@
     return '!';
   }
 
+  function patDisplayText(m) {
+    const action = m.text || '';
+    if (m.from === 'ta') {
+      return `${title} 拍了拍你 ${action}`;
+    }
+    return `我拍了拍 ${title} ${action}`;
+  }
+
   function render() {
     chatEl.innerHTML = '';
     chat.forEach(m => {
       if (m.type === 'pat') {
         const tip = document.createElement('div');
         tip.className = 'pat-tip';
-        tip.textContent = `你${m.text || '拍了拍'} ${title}`;
+        tip.textContent = patDisplayText(m);
         chatEl.appendChild(tip);
         return;
       }
@@ -856,34 +864,34 @@
     }
   }
 
-  function getCards() {
-    return groups[currentGroup] || [];
+  // 全部分组的卡合并，不再受当前分组限制
+  function getAllCards() {
+    return Object.values(groups).flat().filter(Boolean);
   }
 
-  function getPatCards() {
-    return patGroups[currentGroup] || [];
+  function getAllPatCards() {
+    return Object.values(patGroups).flat().filter(Boolean);
   }
 
-  function getEmojiCards() {
-    return emojiGroups[currentGroup] || [];
+  function getAllEmojiCards() {
+    return Object.values(emojiGroups).flat().filter(Boolean);
+  }
+
+  function randomFrom(list, fallback) {
+    if (!list.length) return fallback;
+    return list[Math.floor(Math.random() * list.length)];
   }
 
   function randomCard() {
-    const list = getCards();
-    if (!list.length) return '（当前分组字卡是空的）';
-    return list[Math.floor(Math.random() * list.length)];
+    return randomFrom(getAllCards(), '（字卡库是空的）');
   }
 
   function randomPat() {
-    const list = getPatCards();
-    if (!list.length) return '拍了拍你';
-    return list[Math.floor(Math.random() * list.length)];
+    return randomFrom(getAllPatCards(), '拍了拍你');
   }
 
   function randomEmoji() {
-    const list = getEmojiCards();
-    if (!list.length) return '😊';
-    return list[Math.floor(Math.random() * list.length)];
+    return randomFrom(getAllEmojiCards(), '😊');
   }
 
   function randInt(min, max) {
@@ -897,10 +905,14 @@
     return Math.random() * 100 < Number(prob || 0);
   }
 
-  // 点击对方头像触发拍一拍
+  // 我拍对方
   function doPat() {
-    const patText = randomPat();
-    pushMsg({ from: 'me', type: 'pat', text: patText });
+    pushMsg({ from: 'me', type: 'pat', text: randomPat() });
+  }
+
+  // 对方拍我
+  function taPatMe() {
+    pushMsg({ from: 'ta', type: 'pat', text: randomPat() });
   }
 
   // 对方处理我发的红包
@@ -932,26 +944,18 @@
     const maxB = Math.max(minB, Number(rpCfg.blessMax || minB));
     const count = randInt(minB, maxB);
     const blessList = [];
-    for (let i = 0; i < count; i++) {
-      blessList.push(randomCard());
-    }
+    for (let i = 0; i < count; i++) blessList.push(randomCard());
     const bless = blessList.join(' / ');
     const amount = (Math.random() * 50 + 0.01).toFixed(2);
     pushMsg({ from: 'ta', type: 'redpacket', amount, bless });
   }
 
-  // 生成对方的一条回复（可能夹带拍一拍/emoji）
+  // 对方一条回复（可能先拍一拍，再发带表情的消息）
   function sendTaReply() {
     markMyMessagesRead();
 
     if (chance(extraCfg.patProb)) {
-      const p = randomPat();
-      const tip = document.createElement('div');
-      tip.className = 'pat-tip';
-      tip.textContent = `${title} ${p}`;
-      chatEl.appendChild(tip);
-      chat.push({ from: 'ta', type: 'pat', text: p, t: Date.now() });
-      saveAll();
+      taPatMe();
     }
 
     const maxEmoji = Math.max(1, Number(extraCfg.emojiMaxCount || 1));
@@ -1008,13 +1012,11 @@
         let sent = 0;
         const tick = () => {
           if (sent >= count) return;
-
           if (chance(rpCfg.taSendProb)) {
             taSendRedPacket();
           } else {
             sendTaReply();
           }
-
           sent++;
           if (sent < count) setTimeout(tick, Math.max(300, Math.random() * 900));
         };
