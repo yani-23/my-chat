@@ -54,73 +54,93 @@
     background-color: #ededed;
   }
 
-  .msg {
+  .msg-row {
     display: flex;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     align-items: flex-start;
+    width: 100%;
   }
-  .msg.me { flex-direction: row-reverse; }
+  .msg-row.me { flex-direction: row-reverse; }
+
+  .avatar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 42px;
+    flex-shrink: 0;
+  }
 
   .avatar {
     width: 40px; height: 40px; border-radius: 6px;
     background: #bbb; color: #fff; font-size: 14px;
     display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
     overflow: hidden;
   }
   .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .msg.me .avatar { background: #07c160; }
+  .msg-row.me .avatar { background: #07c160; }
+
+  .avatar-time {
+    margin-top: 4px;
+    font-size: 10px;
+    color: #999;
+    white-space: nowrap;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .msg-body {
+    display: flex;
+    flex-direction: column;
+    max-width: calc(100% - 96px);
+    margin: 0 8px;
+  }
+  .msg-row.me .msg-body { align-items: flex-end; }
 
   .bubble {
-    max-width: 70%;
     padding: 9px 12px;
     border-radius: 6px;
     font-size: 15px;
     line-height: 1.5;
     word-break: break-word;
-    position: relative;
     background: #fff;
-    margin-left: 8px;
+    max-width: 100%;
   }
-  .msg.me .bubble { background: #95ec69; margin-left: 0; margin-right: 8px; }
+  .msg-row.me .bubble { background: #95ec69; }
 
-  /* 微信风格红包 */
   .rp-card {
-    width: 240px;
+    width: 205px;
     max-width: 100%;
     border-radius: 6px;
     overflow: hidden;
     cursor: pointer;
     user-select: none;
-    margin-left: 8px;
   }
-  .msg.me .rp-card { margin-left: 0; margin-right: 8px; }
 
   .rp-main {
     background: #a9473b;
     color: #fff;
-    padding: 14px 14px 12px;
+    padding: 11px 12px 10px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
   .rp-card.opened .rp-main { background: #b9b3ad; }
   .rp-card.ta-card .rp-main { background: #c48a84; }
 
   .rp-envelope {
-    width: 42px; height: 42px; flex-shrink: 0;
+    width: 34px; height: 34px; flex-shrink: 0;
   }
   .rp-envelope svg { width: 100%; height: 100%; display: block; }
 
   .rp-info { flex: 1; min-width: 0; }
-  .rp-title { font-size: 14px; opacity: .95; margin-bottom: 2px; }
+  .rp-title { font-size: 13px; opacity: .95; margin-bottom: 1px; }
   .rp-amount {
-    font-size: 24px; font-weight: 500; line-height: 1.2;
+    font-size: 20px; font-weight: 500; line-height: 1.2;
     display: flex; align-items: baseline;
   }
-  .rp-amount small { font-size: 14px; margin-right: 2px; }
+  .rp-amount small { font-size: 12px; margin-right: 2px; }
   .rp-bless {
-    font-size: 13px; opacity: .92; margin-top: 4px;
+    font-size: 12px; opacity: .92; margin-top: 3px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
@@ -130,32 +150,25 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 12px;
-    font-size: 13px;
+    padding: 6px 10px;
+    font-size: 12px;
   }
   .rp-card.ta-card .rp-bottom { background: #e7e4e1; }
-  .rp-bottom .rp-status { display: flex; align-items: center; gap: 6px; color: #b04c41; }
-  .rp-bottom .rp-time { color: #999; font-size: 12px; }
-
+  .rp-bottom .rp-status { display: flex; align-items: center; gap: 5px; color: #b04c41; }
+  .rp-bottom .rp-time { color: #999; font-size: 11px; }
   .rp-card.opened .rp-bottom .rp-status { color: #07c160; }
-  .rp-card.opened .rp-bottom .rp-status .dot {
-    background: #07c160;
-  }
   .rp-bottom .dot {
-    width: 16px; height: 16px; border-radius: 50%;
-    background: #b04c41; color: #fff; font-size: 10px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #b04c41; color: #fff; font-size: 9px;
     display: flex; align-items: center; justify-content: center;
   }
+  .rp-card.opened .rp-bottom .dot { background: #07c160; }
 
-  .msg-meta {
-    display: flex;
-    gap: 6px;
-    margin-top: 6px;
-    font-size: 12px;
+  .read-status {
+    margin-top: 4px;
+    font-size: 11px;
     color: #999;
-    align-items: center;
   }
-  .msg.me .msg-meta { justify-content: flex-end; }
 
   footer {
     background: #f7f7f7;
@@ -167,9 +180,13 @@
     align-items: center;
   }
   #packetBtn {
-    border: none; background: none; font-size: 22px; color: #d94336;
-    width: 38px; height: 40px; flex-shrink: 0;
+    border: none; background: none;
+    width: 40px; height: 40px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: #d94336;
   }
+  #packetBtn svg { width: 28px; height: 28px; display: block; }
+
   #input {
     flex: 1;
     border: none; border-radius: 4px; padding: 10px;
@@ -199,15 +216,24 @@
   }
   .panel-box input[type="text"],
   .panel-box input[type="number"],
-  .panel-box textarea {
+  .panel-box textarea,
+  .panel-box select {
     width: 100%; border: 1px solid #ddd; border-radius: 6px;
-    padding: 10px; font-size: 14px;
+    padding: 10px; font-size: 14px; background: #fff;
   }
-  .panel-box textarea { height: 160px; resize: vertical; }
+  .panel-box textarea { height: 150px; resize: vertical; }
 
   .row2 { display: flex; gap: 10px; }
   .row2 > div { flex: 1; }
   .row2 input { width: 100%; }
+
+  .group-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .group-row select { flex: 1; }
+  .mini-btn {
+    border: none; border-radius: 6px; padding: 8px 10px;
+    font-size: 13px; background: #eee; color: #333; flex-shrink: 0;
+  }
+  .mini-btn.danger-mini { background: #ffecec; color: #d93025; }
 
   .avatar-row {
     display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
@@ -262,7 +288,15 @@
 <div id="chat"></div>
 
 <footer>
-  <button id="packetBtn" title="发红包">✉</button>
+  <button id="packetBtn" title="发红包">
+    <svg viewBox="0 0 48 48" fill="none">
+      <rect x="14" y="6" width="20" height="36" rx="4" fill="#e8413a"/>
+      <path d="M14 16c3.2 4.8 6.5 7.2 10 7.2s6.8-2.4 10-7.2V10c0-2.2-1.8-4-4-4H18c-2.2 0-4 1.8-4 4v6z" fill="#ff6b5e"/>
+      <circle cx="24" cy="23" r="4.2" fill="#f6d37a"/>
+      <path d="M24 20.5v5M22 22.5h4M22 24.5h4" stroke="#c93a2f" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M18 37h12" stroke="#ffb3aa" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+    </svg>
+  </button>
   <input id="input" placeholder="发消息..." autocomplete="off">
   <button id="send">发送</button>
 </footer>
@@ -304,7 +338,15 @@
       <div><input type="number" id="maxCountInput" placeholder="最多几条"></div>
     </div>
 
-    <label>字卡库（每行一张）</label>
+    <label>字卡分组</label>
+    <div class="group-row">
+      <select id="groupSelect"></select>
+      <button class="mini-btn" id="addGroupBtn">新增</button>
+      <button class="mini-btn" id="renameGroupBtn">改名</button>
+      <button class="mini-btn danger-mini" id="delGroupBtn">删除</button>
+    </div>
+
+    <label>当前分组的字卡（每行一张）</label>
     <textarea id="cardsInput"></textarea>
 
     <div class="panel-actions">
@@ -318,7 +360,7 @@
 <div class="rp-modal" id="rpModal">
   <div class="rp-box">
     <h3>发红包</h3>
-    <input type="number" id="rpAmount" placeholder="金额（元）" min="0.01" step="0.01">
+    <input type="number" id="rpAmount" placeholder="金额（元，可随便填）" min="0.01" step="0.01">
     <input type="text" id="rpBless" placeholder="恭喜发财，大吉大利">
     <div class="panel-actions">
       <button class="cancel" id="rpCancel">取消</button>
@@ -337,7 +379,10 @@
 </div>
 
 <script>
-  const STORAGE_CARDS = 'my_cards_v1';
+  const STORAGE_CARDS_GROUPS = 'my_cards_groups_v2';
+  const STORAGE_CURRENT_GROUP = 'my_current_group_v2';
+  const STORAGE_OLD_CARDS = 'my_cards_v1';
+
   const STORAGE_CHAT = 'my_chat_v1';
   const STORAGE_TITLE = 'my_title_v1';
   const STORAGE_DELAY = 'my_delay_range_v1';
@@ -353,7 +398,16 @@
     "我一直在。"
   ];
 
-  let cards = JSON.parse(localStorage.getItem(STORAGE_CARDS) || 'null') || defaultCards.slice();
+  // 初始化分组
+  let groups = JSON.parse(localStorage.getItem(STORAGE_CARDS_GROUPS) || 'null');
+  if (!groups) {
+    const oldCards = JSON.parse(localStorage.getItem(STORAGE_OLD_CARDS) || 'null') || defaultCards;
+    groups = { '默认分组': oldCards };
+  }
+
+  let currentGroup = localStorage.getItem(STORAGE_CURRENT_GROUP) || Object.keys(groups)[0];
+  if (!groups[currentGroup]) currentGroup = Object.keys(groups)[0];
+
   let chat = JSON.parse(localStorage.getItem(STORAGE_CHAT) || '[]');
   let title = localStorage.getItem(STORAGE_TITLE) || 'TA';
   let delayRange = JSON.parse(localStorage.getItem(STORAGE_DELAY) || 'null') || { min: 1, max: 3 };
@@ -361,6 +415,10 @@
   let taAvatar = localStorage.getItem(STORAGE_TA_AVATAR) || '';
   let meAvatar = localStorage.getItem(STORAGE_ME_AVATAR) || '';
   let bgImg = localStorage.getItem(STORAGE_BG) || '';
+
+  chat.forEach(m => {
+    if (m.from === 'me' && typeof m.read !== 'boolean') m.read = false;
+  });
 
   const chatEl = document.getElementById('chat');
   const inputEl = document.getElementById('input');
@@ -378,11 +436,13 @@
   const taAvatarPreview = document.getElementById('taAvatarPreview');
   const meAvatarPreview = document.getElementById('meAvatarPreview');
   const bgPreview = document.getElementById('bgPreview');
+  const groupSelect = document.getElementById('groupSelect');
 
   titleEl.textContent = title;
 
   function saveAll() {
-    localStorage.setItem(STORAGE_CARDS, JSON.stringify(cards));
+    localStorage.setItem(STORAGE_CARDS_GROUPS, JSON.stringify(groups));
+    localStorage.setItem(STORAGE_CURRENT_GROUP, currentGroup);
     localStorage.setItem(STORAGE_CHAT, JSON.stringify(chat));
     localStorage.setItem(STORAGE_TITLE, title);
     localStorage.setItem(STORAGE_DELAY, JSON.stringify(delayRange));
@@ -423,6 +483,14 @@
     return sec + '秒';
   }
 
+  function formatHMS(ts) {
+    const d = new Date(ts);
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    const ss = String(d.getSeconds()).padStart(2, '0');
+    return `${hh}:${mm}:${ss}`;
+  }
+
   function formatShortTime(ts) {
     const d = new Date(ts);
     const now = Date.now();
@@ -445,9 +513,11 @@
   function render() {
     chatEl.innerHTML = '';
     chat.forEach(m => {
-      const wrap = document.createElement('div');
-      wrap.className = 'msg ' + (m.from === 'me' ? 'me' : '');
-      wrap.style.flexDirection = m.from === 'me' ? 'row-reverse' : 'row';
+      const row = document.createElement('div');
+      row.className = 'msg-row ' + (m.from === 'me' ? 'me' : '');
+
+      const avatarCol = document.createElement('div');
+      avatarCol.className = 'avatar-col';
 
       const avatar = document.createElement('div');
       avatar.className = 'avatar';
@@ -461,7 +531,15 @@
         avatar.textContent = m.from === 'me' ? '我' : title.slice(0, 1);
       }
 
-      wrap.appendChild(avatar);
+      const timeEl = document.createElement('div');
+      timeEl.className = 'avatar-time';
+      timeEl.textContent = formatHMS(m.t);
+
+      avatarCol.appendChild(avatar);
+      avatarCol.appendChild(timeEl);
+
+      const body = document.createElement('div');
+      body.className = 'msg-body';
 
       if (m.type === 'redpacket') {
         const card = document.createElement('div');
@@ -493,47 +571,56 @@
           document.getElementById('rpOpenBless').textContent = m.bless || '恭喜发财';
           document.getElementById('rpOpenModal').classList.add('show');
         };
-        wrap.appendChild(card);
+        body.appendChild(card);
       } else {
         const bubble = document.createElement('div');
         bubble.className = 'bubble';
         bubble.textContent = m.text;
-        wrap.appendChild(bubble);
+        body.appendChild(bubble);
       }
 
-      const meta = document.createElement('div');
-      meta.className = 'msg-meta';
-      const d = new Date(m.t);
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mm = String(d.getMinutes()).padStart(2, '0');
-      meta.textContent = `${hh}:${mm}` + (m.from === 'me' ? ' ✓' : '');
-      meta.style.width = '100%';
-      meta.style.justifyContent = m.from === 'me' ? 'flex-end' : 'flex-start';
-      meta.style.paddingLeft = m.from === 'me' ? '0' : '48px';
-      meta.style.paddingRight = m.from === 'me' ? '48px' : '0';
+      if (m.from === 'me') {
+        const readEl = document.createElement('div');
+        readEl.className = 'read-status';
+        readEl.textContent = m.read ? '已读' : '未读';
+        body.appendChild(readEl);
+      }
 
-      const container = document.createElement('div');
-      container.style.width = '100%';
-      container.style.display = 'flex';
-      container.style.flexDirection = 'column';
-      container.appendChild(wrap);
-      container.appendChild(meta);
-
-      chatEl.appendChild(container);
+      row.appendChild(avatarCol);
+      row.appendChild(body);
+      chatEl.appendChild(row);
     });
+
     chatEl.scrollTop = chatEl.scrollHeight;
     applyBg();
   }
 
   function pushMsg(msg) {
-    chat.push({ ...msg, t: Date.now(), opened: msg.type === 'redpacket' ? false : undefined });
+    const item = { ...msg, t: Date.now(), opened: msg.type === 'redpacket' ? false : undefined };
+    if (item.from === 'me') item.read = false;
+    chat.push(item);
     saveAll();
     render();
   }
 
+  function markMyMessagesRead() {
+    let changed = false;
+    chat.forEach(m => {
+      if (m.from === 'me' && !m.read) {
+        m.read = true;
+        changed = true;
+      }
+    });
+    if (changed) {
+      saveAll();
+      render();
+    }
+  }
+
   function randomCard() {
-    if (!cards.length) return '（字卡库是空的）';
-    return cards[Math.floor(Math.random() * cards.length)];
+    const list = groups[currentGroup] || [];
+    if (!list.length) return '（当前分组字卡是空的）';
+    return list[Math.floor(Math.random() * list.length)];
   }
 
   function randInt(min, max) {
@@ -556,11 +643,10 @@
       let sent = 0;
       const tick = () => {
         if (sent >= count) return;
+        markMyMessagesRead();
         pushMsg({ from: 'ta', type: 'text', text: randomCard() });
         sent++;
-        if (sent < count) {
-          setTimeout(tick, Math.max(300, Math.random() * 900));
-        }
+        if (sent < count) setTimeout(tick, Math.max(300, Math.random() * 900));
       };
       tick();
     }, baseSec * 1000);
@@ -604,13 +690,68 @@
     });
   });
 
+  function refreshGroupSelect() {
+    groupSelect.innerHTML = '';
+    Object.keys(groups).forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      if (name === currentGroup) opt.selected = true;
+      groupSelect.appendChild(opt);
+    });
+  }
+
+  groupSelect.addEventListener('change', () => {
+    currentGroup = groupSelect.value;
+    cardsInput.value = (groups[currentGroup] || []).join('\n');
+    localStorage.setItem(STORAGE_CURRENT_GROUP, currentGroup);
+  });
+
+  document.getElementById('addGroupBtn').onclick = () => {
+    const name = prompt('新分组名称：');
+    if (!name) return;
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    if (groups[trimmed]) return alert('分组已存在');
+    groups[trimmed] = [];
+    currentGroup = trimmed;
+    refreshGroupSelect();
+    cardsInput.value = '';
+    saveAll();
+  };
+
+  document.getElementById('renameGroupBtn').onclick = () => {
+    const oldName = currentGroup;
+    const name = prompt('修改分组名称：', oldName);
+    if (!name) return;
+    const trimmed = name.trim();
+    if (!trimmed || trimmed === oldName) return;
+    if (groups[trimmed]) return alert('分组已存在');
+    groups[trimmed] = groups[oldName];
+    delete groups[oldName];
+    currentGroup = trimmed;
+    refreshGroupSelect();
+    saveAll();
+  };
+
+  document.getElementById('delGroupBtn').onclick = () => {
+    if (Object.keys(groups).length <= 1) return alert('至少保留一个分组');
+    if (!confirm(`确定删除分组「${currentGroup}」吗？`)) return;
+    delete groups[currentGroup];
+    currentGroup = Object.keys(groups)[0];
+    refreshGroupSelect();
+    cardsInput.value = (groups[currentGroup] || []).join('\n');
+    saveAll();
+  };
+
   document.getElementById('menuBtn').onclick = () => {
     titleInput.value = title;
     minDelayInput.value = formatTimeText(delayRange.min);
     maxDelayInput.value = formatTimeText(delayRange.max);
     minCountInput.value = countRange.min;
     maxCountInput.value = countRange.max;
-    cardsInput.value = cards.join('\n');
+    refreshGroupSelect();
+    cardsInput.value = (groups[currentGroup] || []).join('\n');
     setPreview(taAvatarPreview, taAvatar, title.slice(0, 1) || 'TA');
     setPreview(meAvatarPreview, meAvatar, '我');
     setPreview(bgPreview, bgImg, '背景');
@@ -627,7 +768,7 @@
     const newMaxCount = Number(maxCountInput.value);
     const lines = cardsInput.value.split('\n').map(s => s.trim()).filter(Boolean);
 
-    if (!lines.length) return alert('字卡不能为空');
+    if (!lines.length) return alert('当前分组字卡不能为空');
     if (isNaN(newMinDelay) || isNaN(newMaxDelay)) return alert('回复时间格式不对，请写如 1秒 / 2分');
     if (newMinDelay < 0 || newMaxDelay < 0) return alert('回复时间不能是负数');
     if (isNaN(newMinCount) || isNaN(newMaxCount)) return alert('回复条数要填数字');
@@ -636,7 +777,7 @@
     title = newTitle;
     delayRange = { min: newMinDelay, max: newMaxDelay };
     countRange = { min: newMinCount, max: newMaxCount };
-    cards = lines;
+    groups[currentGroup] = lines;
 
     saveAll();
     titleEl.textContent = title;
