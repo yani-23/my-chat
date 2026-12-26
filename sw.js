@@ -1,10 +1,9 @@
-const CACHE_NAME = 'my-chat-v1';
+const CACHE_NAME = 'my-chat-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './1798313336978.png'
 ];
 
 self.addEventListener('install', event => {
