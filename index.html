@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="聊天">
 <title>和 TA 的聊天</title>
-<link rel="manifest" href='data:application/manifest+json,{"name":"和 TA 的聊天","short_name":"聊天","start_url":".","display":"standalone","background_color":"#ededed","theme_color":"#ededed"}'>
+<link rel="manifest" href="./manifest.json">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; width: 100%; overflow: hidden; }
@@ -1263,6 +1263,11 @@
 
   render();
   scheduleActive();
+ if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+ }
 </script>
 </body>
 </html>
