@@ -22,16 +22,11 @@
     inset: 0;
   }
 
-  .page {
-    display: none;
-    flex-direction: column;
-    height: 100%;
-    width: 100%;
-  }
+  .page { display: none; flex-direction: column; height: 100%; width: 100%; }
   .page.active { display: flex; }
 
   header {
-    height: 52px;
+    height: 44px;
     padding-top: env(safe-area-inset-top);
     background: #ededed;
     border-bottom: 1px solid #d6d6d6;
@@ -39,26 +34,22 @@
     align-items: center;
     justify-content: center;
     font-weight: 600;
-    font-size: 17px;
+    font-size: 16px;
     flex-shrink: 0;
     position: relative;
     z-index: 5;
   }
   #menuBtn, .back-btn {
-    position: absolute; left: 12px; border: none; background: none;
-    font-size: 22px; color: #333; width: 36px; height: 36px;
+    position: absolute; left: 8px; border: none; background: none;
+    font-size: 20px; color: #333; width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
   }
-  #titleWrap {
-    max-width: 60%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  #titleWrap { max-width: 65%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   #chat {
     flex: 1;
     overflow-y: auto;
-    padding: 12px 10px 16px;
+    padding: 8px 8px 10px;
     -webkit-overflow-scrolling: touch;
     background-size: cover;
     background-position: center;
@@ -68,7 +59,7 @@
 
   .msg-row {
     display: flex;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     align-items: flex-start;
     width: 100%;
   }
@@ -78,175 +69,129 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 42px;
+    width: 38px;
     flex-shrink: 0;
   }
 
   .avatar {
-    width: 40px; height: 40px; border-radius: 6px;
-    background: #bbb; color: #fff; font-size: 14px;
+    width: 36px; height: 36px; border-radius: 5px;
+    background: #bbb; color: #fff; font-size: 13px;
     display: flex; align-items: center; justify-content: center;
-    overflow: hidden;
-    cursor: pointer;
+    overflow: hidden; cursor: pointer;
   }
   .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .msg-row.me .avatar { background: #07c160; cursor: default; }
 
   .avatar-time {
-    margin-top: 4px;
-    font-size: 10px;
-    color: #999;
-    white-space: nowrap;
-    text-align: center;
-    line-height: 1.2;
+    margin-top: 3px; font-size: 9px; color: #999;
+    white-space: nowrap; text-align: center; line-height: 1.1;
   }
 
   .msg-body {
-    display: flex;
-    flex-direction: column;
-    max-width: calc(100% - 96px);
-    margin: 0 8px;
+    display: flex; flex-direction: column;
+    max-width: calc(100% - 86px);
+    margin: 0 6px;
   }
   .msg-row.me .msg-body { align-items: flex-end; }
 
   .bubble {
-    padding: 9px 12px;
-    border-radius: 6px;
-    font-size: 15px;
-    line-height: 1.5;
-    word-break: break-word;
-    background: #fff;
-    max-width: 100%;
+    padding: 8px 10px; border-radius: 5px;
+    font-size: 14.5px; line-height: 1.45; word-break: break-word;
+    background: #fff; max-width: 100%;
   }
   .msg-row.me .bubble { background: #95ec69; }
 
   .pat-tip {
-    font-size: 12px;
-    color: #999;
-    text-align: center;
-    margin: 4px 0 12px;
-    width: 100%;
+    font-size: 11.5px; color: #999; text-align: center;
+    margin: 2px 0 10px; width: 100%;
   }
 
   .rp-card {
-    width: 205px;
-    max-width: 100%;
-    border-radius: 6px;
-    overflow: hidden;
-    cursor: pointer;
-    user-select: none;
+    width: 200px; max-width: 100%;
+    border-radius: 5px; overflow: hidden;
+    cursor: pointer; user-select: none;
   }
 
   .rp-main {
-    background: #a9473b;
-    color: #fff;
-    padding: 11px 12px 10px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    background: #a9473b; color: #fff;
+    padding: 10px 10px 9px;
+    display: flex; align-items: center; gap: 8px;
   }
   .rp-card.opened .rp-main,
   .rp-card.returned .rp-main { background: #b9b3ad; }
-  .rp-card.ta-card .rp-main { background: #c48a84; }
-  .rp-card.ta-card.opened .rp-main,
-  .rp-card.ta-card.returned .rp-main { background: #c9c4bf; }
 
-  .rp-envelope { width: 34px; height: 34px; flex-shrink: 0; }
+  .rp-envelope { width: 32px; height: 32px; flex-shrink: 0; }
   .rp-envelope svg { width: 100%; height: 100%; display: block; }
 
   .rp-info { flex: 1; min-width: 0; }
-  .rp-title { font-size: 13px; opacity: .95; margin-bottom: 1px; }
+  .rp-title { font-size: 12px; opacity: .95; margin-bottom: 1px; }
   .rp-amount {
-    font-size: 20px; font-weight: 500; line-height: 1.2;
+    font-size: 19px; font-weight: 500; line-height: 1.2;
     display: flex; align-items: baseline;
   }
   .rp-amount small { font-size: 12px; margin-right: 2px; }
   .rp-bless {
-    font-size: 12px; opacity: .92; margin-top: 3px;
+    font-size: 11.5px; opacity: .92; margin-top: 2px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
   .rp-bottom {
-    background: #f2f2f2;
-    color: #555;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 6px 10px;
-    font-size: 12px;
+    background: #f2f2f2; color: #555;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 5px 9px; font-size: 11.5px;
   }
-  .rp-card.ta-card .rp-bottom { background: #e7e4e1; }
-  .rp-bottom .rp-status { display: flex; align-items: center; gap: 5px; color: #b04c41; }
-  .rp-bottom .rp-time { color: #999; font-size: 11px; }
+  .rp-bottom .rp-status { display: flex; align-items: center; gap: 4px; color: #b04c41; }
+  .rp-bottom .rp-time { color: #999; font-size: 10.5px; }
   .rp-card.opened .rp-bottom .rp-status { color: #07c160; }
   .rp-card.returned .rp-bottom .rp-status { color: #888; }
   .rp-bottom .dot {
-    width: 14px; height: 14px; border-radius: 50%;
-    background: #b04c41; color: #fff; font-size: 9px;
+    width: 13px; height: 13px; border-radius: 50%;
+    background: #b04c41; color: #fff; font-size: 8px;
     display: flex; align-items: center; justify-content: center;
   }
   .rp-card.opened .rp-bottom .dot { background: #07c160; }
   .rp-card.returned .rp-bottom .dot { background: #999; }
 
-  .read-status {
-    margin-top: 4px;
-    font-size: 11px;
-    color: #999;
-  }
+  .read-status { margin-top: 3px; font-size: 10.5px; color: #999; }
 
   .chat-footer {
-    background: #f7f7f7;
-    border-top: 1px solid #ddd;
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-    display: flex;
-    gap: 8px;
-    flex-shrink: 0;
-    align-items: center;
+    background: #f7f7f7; border-top: 1px solid #ddd;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    display: flex; gap: 6px; flex-shrink: 0; align-items: center;
   }
   #packetBtn {
     border: none; background: none;
-    width: 40px; height: 40px; flex-shrink: 0;
+    width: 34px; height: 34px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
     color: #d94336;
   }
-  #packetBtn svg { width: 28px; height: 28px; display: block; }
+  #packetBtn svg { width: 24px; height: 24px; display: block; }
 
   #input {
-    flex: 1;
-    border: none; border-radius: 4px; padding: 10px;
-    font-size: 15px; outline: none;
-    background: #fff;
+    flex: 1; border: none; border-radius: 4px; padding: 8px 10px;
+    font-size: 14.5px; outline: none; background: #fff;
+    height: 34px;
   }
   #send {
     border: none; border-radius: 4px;
     background: #07c160; color: #fff;
-    padding: 0 16px; height: 40px; font-size: 15px;
-    font-weight: 600;
+    padding: 0 12px; height: 34px; font-size: 14px; font-weight: 600;
   }
   #send:active { background: #06ad56; }
 
   .bottom-nav {
-    display: flex;
-    background: #f7f7f7;
-    border-top: 1px solid #ddd;
-    padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+    display: flex; background: #f7f7f7; border-top: 1px solid #ddd;
+    padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
     flex-shrink: 0;
   }
   .nav-item {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    background: none;
-    font-size: 12px;
-    color: #666;
-    padding: 4px 0;
-    gap: 2px;
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    border: none; background: none; font-size: 11px; color: #666;
+    padding: 3px 0; gap: 1px;
   }
   .nav-item.active { color: #07c160; font-weight: 600; }
-  .nav-item svg { width: 22px; height: 22px; }
+  .nav-item svg { width: 20px; height: 20px; }
 
   .modal {
     position: fixed; inset: 0; background: rgba(0,0,0,.4);
@@ -255,124 +200,98 @@
   .modal.show { display: flex; }
   .modal-box {
     background: #fff; width: 100%; border-radius: 12px 12px 0 0;
-    padding: 16px; max-height: 85vh; overflow-y: auto;
+    padding: 14px; max-height: 85vh; overflow-y: auto;
   }
-  .modal-box h3 { font-size: 16px; margin-bottom: 10px; }
-  .modal-box label {
-    display: block; font-size: 14px; color: #555; margin: 12px 0 6px;
-  }
+  .modal-box h3 { font-size: 15px; margin-bottom: 10px; }
+  .modal-box label { display: block; font-size: 13px; color: #555; margin: 10px 0 5px; }
   .modal-box input[type="text"],
   .modal-box input[type="number"],
   .modal-box textarea,
   .modal-box select {
     width: 100%; border: 1px solid #ddd; border-radius: 6px;
-    padding: 10px; font-size: 14px; background: #fff;
+    padding: 9px; font-size: 13.5px; background: #fff;
   }
-  .modal-box textarea { height: 120px; resize: vertical; }
+  .modal-box textarea { height: 110px; resize: vertical; }
 
-  .row2 { display: flex; gap: 10px; }
+  .row2 { display: flex; gap: 8px; }
   .row2 > div { flex: 1; }
   .row2 input, .row2 select { width: 100%; }
 
-  .group-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
-  .group-row select { flex: 1; }
   .mini-btn {
-    border: none; border-radius: 6px; padding: 8px 10px;
-    font-size: 13px; background: #eee; color: #333; flex-shrink: 0;
+    border: none; border-radius: 6px; padding: 7px 9px;
+    font-size: 12.5px; background: #eee; color: #333; flex-shrink: 0;
   }
   .mini-btn.danger-mini { background: #ffecec; color: #d93025; }
 
-  .avatar-row {
-    display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
-  }
+  .avatar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
   .avatar-preview {
-    width: 42px; height: 42px; border-radius: 6px; background: #ddd;
+    width: 40px; height: 40px; border-radius: 6px; background: #ddd;
     display: flex; align-items: center; justify-content: center;
     font-size: 12px; color: #666; overflow: hidden; flex-shrink: 0;
   }
   .avatar-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .file-btn {
-    display: inline-block; padding: 8px 12px; border-radius: 6px;
-    background: #eee; color: #333; font-size: 14px;
+    display: inline-block; padding: 7px 10px; border-radius: 6px;
+    background: #eee; color: #333; font-size: 13px;
   }
   .file-btn input { display: none; }
 
-  .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
   .modal-actions button {
-    flex: 1; padding: 10px; border-radius: 6px; border: none; font-size: 15px;
+    flex: 1; padding: 9px; border-radius: 6px; border: none; font-size: 14px;
   }
   .save { background: #07c160; color: #fff; }
   .cancel { background: #eee; color: #333; }
-  .danger { background: #ff4d4f; color: #fff; margin-top: 10px; width: 100%; padding: 10px; border: none; border-radius: 6px; }
+  .danger { background: #ff4d4f; color: #fff; margin-top: 10px; width: 100%; padding: 9px; border: none; border-radius: 6px; }
 
   .rp-modal {
     position: fixed; inset: 0; background: rgba(0,0,0,.45);
     display: none; align-items: center; justify-content: center; z-index: 30;
   }
   .rp-modal.show { display: flex; }
-  .rp-box {
-    width: 86%; max-width: 340px; background: #fff; border-radius: 12px; padding: 16px;
-  }
-  .rp-box h3 { font-size: 17px; margin-bottom: 12px; text-align: center; }
-  .rp-box input { width: 100%; border: 1px solid #ddd; border-radius: 6px; padding: 10px; font-size: 14px; margin-bottom: 10px; }
+  .rp-box { width: 86%; max-width: 330px; background: #fff; border-radius: 12px; padding: 14px; }
+  .rp-box h3 { font-size: 16px; margin-bottom: 10px; text-align: center; }
+  .rp-box input { width: 100%; border: 1px solid #ddd; border-radius: 6px; padding: 9px; font-size: 13.5px; margin-bottom: 8px; }
 
   .rp-open-box {
-    width: 82%; max-width: 320px; background: #a9473b; color: #fff;
-    border-radius: 14px; padding: 22px 18px; text-align: center;
+    width: 80%; max-width: 310px; background: #a9473b; color: #fff;
+    border-radius: 14px; padding: 20px 16px; text-align: center;
   }
-  .rp-open-box .big { font-size: 28px; font-weight: 700; margin: 10px 0; }
-  .rp-open-box button { margin-top: 14px; padding: 8px 18px; border: none; border-radius: 18px; background: #fff; color: #a9473b; font-weight: 600; }
+  .rp-open-box .big { font-size: 26px; font-weight: 700; margin: 8px 0; }
+  .rp-open-box button { margin-top: 12px; padding: 7px 16px; border: none; border-radius: 18px; background: #fff; color: #a9473b; font-weight: 600; }
 
-  .library-page {
-    flex: 1;
-    overflow-y: auto;
-    padding: 12px 12px 80px;
-    background: #f5f5f5;
+  .library-page { flex: 1; overflow-y: auto; padding: 10px 10px 70px; background: #f5f5f5; }
+  .lib-card { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .lib-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .lib-sub { font-size: 11.5px; color: #888; margin-bottom: 6px; }
+
+  .group-chips {
+    display: flex; gap: 6px; overflow-x: auto;
+    padding: 3px 0 6px; margin-bottom: 4px;
   }
-  .lib-card {
-    background: #fff;
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 12px;
+  .group-chip {
+    border: 1px solid #ddd; border-radius: 999px;
+    padding: 7px 12px; background: #fff; color: #333;
+    font-size: 12.5px; white-space: nowrap;
+    display: flex; align-items: center; gap: 5px;
   }
-  .lib-title {
-    font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
-  .lib-sub {
-    font-size: 12px;
-    color: #888;
-    margin-bottom: 8px;
-  }
-  .lib-tab-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
+  .group-chip.active { background: #3b6f9e; color: #fff; border-color: #3b6f9e; }
+  .group-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: #e5484d; display: inline-block; }
+  .group-chip.active .dot { background: #fff; }
+
+  .group-actions { display: flex; gap: 6px; margin-top: 5px; }
+
+  .lib-tab-row { display: flex; gap: 6px; margin-bottom: 8px; }
   .lib-tab {
-    flex: 1;
-    border: none;
-    border-radius: 10px;
-    padding: 10px;
-    background: #eee;
-    color: #333;
-    font-size: 14px;
+    flex: 1; border: none; border-radius: 10px; padding: 9px;
+    background: #eee; color: #333; font-size: 13px;
   }
-  .lib-tab.active {
-    background: #07c160;
-    color: #fff;
-    font-weight: 600;
-  }
+  .lib-tab.active { background: #07c160; color: #fff; font-weight: 600; }
 
   .pat-list-item {
-    padding: 12px;
-    border-radius: 8px;
-    background: #f7f7f7;
-    margin-bottom: 8px;
-    cursor: pointer;
-    font-size: 14px;
+    padding: 10px; border-radius: 8px; background: #f7f7f7;
+    margin-bottom: 6px; cursor: pointer; font-size: 13.5px;
   }
   .pat-list-item:active { background: #eee; }
 </style>
@@ -423,11 +342,13 @@
     <div class="lib-card">
       <div class="lib-title">分组管理</div>
       <div class="lib-sub">分组只是分类，抽卡从全部分组里抽</div>
-      <div class="group-row">
-        <select id="groupSelect"></select>
-        <button class="mini-btn" id="addGroupBtn">新增</button>
-        <button class="mini-btn" id="renameGroupBtn">改名</button>
-        <button class="mini-btn danger-mini" id="delGroupBtn">删除</button>
+
+      <div class="group-chips" id="groupChips"></div>
+
+      <div class="group-actions">
+        <button class="mini-btn" id="addGroupBtn">新增分组</button>
+        <button class="mini-btn" id="renameGroupBtn">重命名</button>
+        <button class="mini-btn danger-mini" id="delGroupBtn">删除分组</button>
       </div>
     </div>
 
@@ -440,7 +361,7 @@
         <button class="lib-tab" data-tab="emoji">emoji / 颜文字</button>
       </div>
 
-      <textarea id="libTextarea" style="width:100%;height:220px;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:14px;"></textarea>
+      <textarea id="libTextarea" style="width:100%;height:200px;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:14px;"></textarea>
 
       <div class="modal-actions">
         <button class="save" id="saveLibBtn">保存当前分组</button>
@@ -756,7 +677,7 @@
   const navLibrary = document.getElementById('navLibrary');
   const backToChat = document.getElementById('backToChat');
 
-  const groupSelect = document.getElementById('groupSelect');
+  const groupChips = document.getElementById('groupChips');
   const libTextarea = document.getElementById('libTextarea');
   const patPreviewList = document.getElementById('patPreviewList');
 
@@ -906,8 +827,7 @@
         const card = document.createElement('div');
         card.className = 'rp-card ' +
           (m.status === 'opened' ? 'opened ' : '') +
-          (m.status === 'returned' ? 'returned ' : '') +
-          (m.from === 'ta' ? 'ta-card' : '');
+          (m.status === 'returned' ? 'returned ' : '');
 
         card.innerHTML = `
           <div class="rp-main">
@@ -945,7 +865,7 @@
         if (m.from === 'ta' && m.status === 'pending') {
           const returnBtn = document.createElement('button');
           returnBtn.textContent = '退回红包';
-          returnBtn.style.cssText = 'margin-top:6px;border:none;border-radius:4px;padding:4px 8px;font-size:12px;background:#eee;color:#666;';
+          returnBtn.style.cssText = 'margin-top:5px;border:none;border-radius:4px;padding:4px 8px;font-size:11.5px;background:#eee;color:#666;';
           returnBtn.onclick = () => {
             m.status = 'returned';
             m.returnedAt = Date.now();
@@ -1049,7 +969,7 @@
     patListEl.innerHTML = '';
 
     if (!list.length) {
-      patListEl.innerHTML = '<div style="color:#888;font-size:14px;padding:10px;">字卡库还没有拍一拍字卡</div>';
+      patListEl.innerHTML = '<div style="color:#888;font-size:13.5px;padding:10px;">字卡库还没有拍一拍字卡</div>';
     } else {
       list.forEach(text => {
         const item = document.createElement('div');
@@ -1216,14 +1136,22 @@
     });
   });
 
-  function refreshGroupSelect() {
-    groupSelect.innerHTML = '';
+  function renderGroupChips() {
+    groupChips.innerHTML = '';
     Object.keys(groups).forEach(name => {
-      const opt = document.createElement('option');
-      opt.value = name;
-      opt.textContent = name;
-      if (name === currentGroup) opt.selected = true;
-      groupSelect.appendChild(opt);
+      const chip = document.createElement('button');
+      chip.className = 'group-chip' + (name === currentGroup ? ' active' : '');
+      chip.innerHTML = `<span class="dot"></span><span>${name} ${ (groups[name] || []).length }</span>`;
+      chip.onclick = () => {
+        currentGroup = name;
+        if (!patGroups[currentGroup]) patGroups[currentGroup] = defaultPat.slice();
+        if (!emojiGroups[currentGroup]) emojiGroups[currentGroup] = defaultEmoji.slice();
+        renderGroupChips();
+        loadLibTextarea();
+        refreshPatPreview();
+        localStorage.setItem(STORAGE_CURRENT_GROUP, currentGroup);
+      };
+      groupChips.appendChild(chip);
     });
   }
 
@@ -1263,6 +1191,7 @@
       emojiGroups[currentGroup] = lines.length ? lines : defaultEmoji.slice();
     }
     saveAll();
+    renderGroupChips();
     refreshPatPreview();
     alert('已保存当前分组');
   }
@@ -1278,15 +1207,6 @@
 
   document.getElementById('saveLibBtn').onclick = saveLibCurrent;
 
-  groupSelect.addEventListener('change', () => {
-    currentGroup = groupSelect.value;
-    if (!patGroups[currentGroup]) patGroups[currentGroup] = defaultPat.slice();
-    if (!emojiGroups[currentGroup]) emojiGroups[currentGroup] = defaultEmoji.slice();
-    loadLibTextarea();
-    refreshPatPreview();
-    localStorage.setItem(STORAGE_CURRENT_GROUP, currentGroup);
-  });
-
   document.getElementById('addGroupBtn').onclick = () => {
     const name = prompt('新分组名称：');
     if (!name) return;
@@ -1297,7 +1217,7 @@
     patGroups[trimmed] = defaultPat.slice();
     emojiGroups[trimmed] = defaultEmoji.slice();
     currentGroup = trimmed;
-    refreshGroupSelect();
+    renderGroupChips();
     loadLibTextarea();
     refreshPatPreview();
     saveAll();
@@ -1321,7 +1241,7 @@
     delete emojiGroups[oldName];
 
     currentGroup = trimmed;
-    refreshGroupSelect();
+    renderGroupChips();
     saveAll();
   };
 
@@ -1332,7 +1252,7 @@
     delete patGroups[currentGroup];
     delete emojiGroups[currentGroup];
     currentGroup = Object.keys(groups)[0];
-    refreshGroupSelect();
+    renderGroupChips();
     loadLibTextarea();
     refreshPatPreview();
     saveAll();
@@ -1345,7 +1265,7 @@
     navLibrary.classList.toggle('active', page === 'library');
 
     if (page === 'library') {
-      refreshGroupSelect();
+      renderGroupChips();
       loadLibTextarea();
       refreshPatPreview();
     }
@@ -1470,6 +1390,7 @@
   document.getElementById('patCancel').onclick = () => document.getElementById('patModal').classList.remove('show');
 
   render();
+  renderGroupChips();
   scheduleActive();
 
   if ('serviceWorker' in navigator) {
