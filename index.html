@@ -22,6 +22,14 @@
     inset: 0;
   }
 
+  .page {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+  }
+  .page.active { display: flex; }
+
   header {
     height: 52px;
     padding-top: env(safe-area-inset-top);
@@ -36,7 +44,7 @@
     position: relative;
     z-index: 5;
   }
-  #menuBtn {
+  #menuBtn, .back-btn {
     position: absolute; left: 12px; border: none; background: none;
     font-size: 22px; color: #333; width: 36px; height: 36px;
   }
@@ -186,7 +194,7 @@
     color: #999;
   }
 
-  footer {
+  .chat-footer {
     background: #f7f7f7;
     border-top: 1px solid #ddd;
     padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
@@ -217,27 +225,50 @@
   }
   #send:active { background: #06ad56; }
 
-  .panel {
-    position: fixed; inset: 0; background: rgba(0,0,0,.35);
+  .bottom-nav {
+    display: flex;
+    background: #f7f7f7;
+    border-top: 1px solid #ddd;
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+    flex-shrink: 0;
+  }
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    font-size: 12px;
+    color: #666;
+    padding: 4px 0;
+    gap: 2px;
+  }
+  .nav-item.active { color: #07c160; font-weight: 600; }
+  .nav-item svg { width: 22px; height: 22px; }
+
+  .modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,.4);
     display: none; align-items: flex-end; z-index: 20;
   }
-  .panel.show { display: flex; }
-  .panel-box {
+  .modal.show { display: flex; }
+  .modal-box {
     background: #fff; width: 100%; border-radius: 12px 12px 0 0;
-    padding: 16px; max-height: 88vh; overflow-y: auto;
+    padding: 16px; max-height: 85vh; overflow-y: auto;
   }
-  .panel-box h3 { font-size: 16px; margin-bottom: 10px; }
-  .panel-box label {
+  .modal-box h3 { font-size: 16px; margin-bottom: 10px; }
+  .modal-box label {
     display: block; font-size: 14px; color: #555; margin: 12px 0 6px;
   }
-  .panel-box input[type="text"],
-  .panel-box input[type="number"],
-  .panel-box textarea,
-  .panel-box select {
+  .modal-box input[type="text"],
+  .modal-box input[type="number"],
+  .modal-box textarea,
+  .modal-box select {
     width: 100%; border: 1px solid #ddd; border-radius: 6px;
     padding: 10px; font-size: 14px; background: #fff;
   }
-  .panel-box textarea { height: 120px; resize: vertical; }
+  .modal-box textarea { height: 120px; resize: vertical; }
 
   .row2 { display: flex; gap: 10px; }
   .row2 > div { flex: 1; }
@@ -267,8 +298,8 @@
   }
   .file-btn input { display: none; }
 
-  .panel-actions { display: flex; gap: 10px; margin-top: 16px; }
-  .panel-actions button {
+  .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+  .modal-actions button {
     flex: 1; padding: 10px; border-radius: 6px; border: none; font-size: 15px;
   }
   .save { background: #07c160; color: #fff; }
@@ -292,33 +323,140 @@
   }
   .rp-open-box .big { font-size: 28px; font-weight: 700; margin: 10px 0; }
   .rp-open-box button { margin-top: 14px; padding: 8px 18px; border: none; border-radius: 18px; background: #fff; color: #a9473b; font-weight: 600; }
+
+  .library-page {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 12px 80px;
+    background: #f5f5f5;
+  }
+  .lib-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .lib-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .lib-sub {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 8px;
+  }
+  .lib-tab-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .lib-tab {
+    flex: 1;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    background: #eee;
+    color: #333;
+    font-size: 14px;
+  }
+  .lib-tab.active {
+    background: #07c160;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .pat-list-item {
+    padding: 12px;
+    border-radius: 8px;
+    background: #f7f7f7;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .pat-list-item:active { background: #eee; }
 </style>
 </head>
 <body>
 
-<header>
-  <button id="menuBtn">☰</button>
-  <span id="titleWrap">TA</span>
-</header>
+<div class="page active" id="chatPage">
+  <header>
+    <button id="menuBtn">☰</button>
+    <span id="titleWrap">TA</span>
+  </header>
 
-<div id="chat"></div>
+  <div id="chat"></div>
 
-<footer>
-  <button id="packetBtn" title="发红包">
-    <svg viewBox="0 0 48 48" fill="none">
-      <rect x="14" y="6" width="20" height="36" rx="4" fill="#e8413a"/>
-      <path d="M14 16c3.2 4.8 6.5 7.2 10 7.2s6.8-2.4 10-7.2V10c0-2.2-1.8-4-4-4H18c-2.2 0-4 1.8-4 4v6z" fill="#ff6b5e"/>
-      <circle cx="24" cy="23" r="4.2" fill="#f6d37a"/>
-      <path d="M24 20.5v5M22 22.5h4M22 24.5h4" stroke="#c93a2f" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M18 37h12" stroke="#ffb3aa" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
-    </svg>
-  </button>
-  <input id="input" placeholder="发消息..." autocomplete="off">
-  <button id="send">发送</button>
-</footer>
+  <div class="chat-footer">
+    <button id="packetBtn" title="发红包">
+      <svg viewBox="0 0 48 48" fill="none">
+        <rect x="14" y="6" width="20" height="36" rx="4" fill="#e8413a"/>
+        <path d="M14 16c3.2 4.8 6.5 7.2 10 7.2s6.8-2.4 10-7.2V10c0-2.2-1.8-4-4-4H18c-2.2 0-4 1.8-4 4v6z" fill="#ff6b5e"/>
+        <circle cx="24" cy="23" r="4.2" fill="#f6d37a"/>
+        <path d="M24 20.5v5M22 22.5h4M22 24.5h4" stroke="#c93a2f" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M18 37h12" stroke="#ffb3aa" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+      </svg>
+    </button>
+    <input id="input" placeholder="发消息..." autocomplete="off">
+    <button id="send">发送</button>
+  </div>
 
-<div class="panel" id="panel">
-  <div class="panel-box">
+  <div class="bottom-nav">
+    <button class="nav-item active" id="navChat">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v12H7l-3 3V4z"/></svg>
+      <span>聊天</span>
+    </button>
+    <button class="nav-item" id="navLibrary">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"/></svg>
+      <span>字卡库</span>
+    </button>
+  </div>
+</div>
+
+<div class="page" id="libraryPage">
+  <header>
+    <button class="back-btn" id="backToChat">←</button>
+    <span>字卡库</span>
+  </header>
+
+  <div class="library-page">
+    <div class="lib-card">
+      <div class="lib-title">分组管理</div>
+      <div class="lib-sub">分组只是分类，抽卡从全部分组里抽</div>
+      <div class="group-row">
+        <select id="groupSelect"></select>
+        <button class="mini-btn" id="addGroupBtn">新增</button>
+        <button class="mini-btn" id="renameGroupBtn">改名</button>
+        <button class="mini-btn danger-mini" id="delGroupBtn">删除</button>
+      </div>
+    </div>
+
+    <div class="lib-card">
+      <div class="lib-title">当前分组内容</div>
+
+      <div class="lib-tab-row">
+        <button class="lib-tab active" data-tab="cards">主字卡</button>
+        <button class="lib-tab" data-tab="pat">拍一拍</button>
+        <button class="lib-tab" data-tab="emoji">emoji / 颜文字</button>
+      </div>
+
+      <textarea id="libTextarea" style="width:100%;height:220px;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:14px;"></textarea>
+
+      <div class="modal-actions">
+        <button class="save" id="saveLibBtn">保存当前分组</button>
+      </div>
+    </div>
+
+    <div class="lib-card">
+      <div class="lib-title">拍一拍列表预览</div>
+      <div class="lib-sub">点击聊天里对方头像，会弹出这个列表让你选择</div>
+      <div id="patPreviewList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="settingsPanel">
+  <div class="modal-box">
     <h3>设置</h3>
 
     <label>TA 的备注</label>
@@ -451,24 +589,7 @@
       </div>
     </div>
 
-    <label>字卡分组（只是分类，抽卡从全部分组里抽）</label>
-    <div class="group-row">
-      <select id="groupSelect"></select>
-      <button class="mini-btn" id="addGroupBtn">新增</button>
-      <button class="mini-btn" id="renameGroupBtn">改名</button>
-      <button class="mini-btn danger-mini" id="delGroupBtn">删除</button>
-    </div>
-
-    <label>当前分组字卡（每行一张，全组共用抽取池）</label>
-    <textarea id="cardsInput"></textarea>
-
-    <label>当前分组拍一拍字卡（每行一条，全组共用抽取池）</label>
-    <textarea id="patInput"></textarea>
-
-    <label>当前分组 emoji / 颜文字库（每行一条，全组共用抽取池）</label>
-    <textarea id="emojiInput"></textarea>
-
-    <div class="panel-actions">
+    <div class="modal-actions">
       <button class="cancel" id="closePanel">取消</button>
       <button class="save" id="saveSettings">保存设置</button>
     </div>
@@ -481,7 +602,7 @@
     <h3>发红包</h3>
     <input type="number" id="rpAmount" placeholder="金额（元，可随便填）" min="0.01" step="0.01">
     <input type="text" id="rpBless" placeholder="恭喜发财，大吉大利">
-    <div class="panel-actions">
+    <div class="modal-actions">
       <button class="cancel" id="rpCancel">取消</button>
       <button class="save" id="rpSend">塞钱进红包</button>
     </div>
@@ -494,6 +615,16 @@
     <div class="big" id="rpOpenAmount">¥0.00</div>
     <div id="rpOpenBless"></div>
     <button id="rpOpenClose">开心收下</button>
+  </div>
+</div>
+
+<div class="modal" id="patModal">
+  <div class="modal-box">
+    <h3>选择拍一拍</h3>
+    <div id="patList"></div>
+    <div class="modal-actions">
+      <button class="cancel" id="patCancel">取消</button>
+    </div>
   </div>
 </div>
 
@@ -589,10 +720,7 @@
   const chatEl = document.getElementById('chat');
   const inputEl = document.getElementById('input');
   const titleEl = document.getElementById('titleWrap');
-  const panel = document.getElementById('panel');
-  const cardsInput = document.getElementById('cardsInput');
-  const patInput = document.getElementById('patInput');
-  const emojiInput = document.getElementById('emojiInput');
+  const settingsPanel = document.getElementById('settingsPanel');
   const titleInput = document.getElementById('titleInput');
   const minDelayInput = document.getElementById('minDelayInput');
   const maxDelayInput = document.getElementById('maxDelayInput');
@@ -604,7 +732,6 @@
   const taAvatarPreview = document.getElementById('taAvatarPreview');
   const meAvatarPreview = document.getElementById('meAvatarPreview');
   const bgPreview = document.getElementById('bgPreview');
-  const groupSelect = document.getElementById('groupSelect');
 
   const activeEnable = document.getElementById('activeEnable');
   const activeProb = document.getElementById('activeProb');
@@ -622,6 +749,18 @@
   const emojiProb = document.getElementById('emojiProb');
   const kaomojiProb = document.getElementById('kaomojiProb');
   const emojiMaxCount = document.getElementById('emojiMaxCount');
+
+  const chatPage = document.getElementById('chatPage');
+  const libraryPage = document.getElementById('libraryPage');
+  const navChat = document.getElementById('navChat');
+  const navLibrary = document.getElementById('navLibrary');
+  const backToChat = document.getElementById('backToChat');
+
+  const groupSelect = document.getElementById('groupSelect');
+  const libTextarea = document.getElementById('libTextarea');
+  const patPreviewList = document.getElementById('patPreviewList');
+
+  let currentLibTab = 'cards';
 
   titleEl.textContent = title;
 
@@ -750,7 +889,7 @@
       }
 
       if (m.from === 'ta') {
-        avatar.onclick = () => doPat();
+        avatar.onclick = () => openPatModal();
       }
 
       const timeEl = document.createElement('div');
@@ -864,7 +1003,6 @@
     }
   }
 
-  // 全部分组的卡合并，不再受当前分组限制
   function getAllCards() {
     return Object.values(groups).flat().filter(Boolean);
   }
@@ -905,17 +1043,32 @@
     return Math.random() * 100 < Number(prob || 0);
   }
 
-  // 我拍对方
-  function doPat() {
-    pushMsg({ from: 'me', type: 'pat', text: randomPat() });
+  function openPatModal() {
+    const list = getAllPatCards();
+    const patListEl = document.getElementById('patList');
+    patListEl.innerHTML = '';
+
+    if (!list.length) {
+      patListEl.innerHTML = '<div style="color:#888;font-size:14px;padding:10px;">字卡库还没有拍一拍字卡</div>';
+    } else {
+      list.forEach(text => {
+        const item = document.createElement('div');
+        item.className = 'pat-list-item';
+        item.textContent = text;
+        item.onclick = () => {
+          pushMsg({ from: 'me', type: 'pat', text });
+          document.getElementById('patModal').classList.remove('show');
+        };
+        patListEl.appendChild(item);
+      });
+    }
+    document.getElementById('patModal').classList.add('show');
   }
 
-  // 对方拍我
   function taPatMe() {
     pushMsg({ from: 'ta', type: 'pat', text: randomPat() });
   }
 
-  // 对方处理我发的红包
   function settleMyRedPackets() {
     let changed = false;
     chat.forEach(m => {
@@ -938,7 +1091,6 @@
     }
   }
 
-  // 对方发红包
   function taSendRedPacket() {
     const minB = Math.max(1, Number(rpCfg.blessMin || 1));
     const maxB = Math.max(minB, Number(rpCfg.blessMax || minB));
@@ -950,7 +1102,6 @@
     pushMsg({ from: 'ta', type: 'redpacket', amount, bless });
   }
 
-  // 对方一条回复（可能先拍一拍，再发带表情的消息）
   function sendTaReply() {
     markMyMessagesRead();
 
@@ -1076,17 +1227,63 @@
     });
   }
 
-  function loadCurrentGroupInputs() {
-    cardsInput.value = (groups[currentGroup] || []).join('\n');
-    patInput.value = (patGroups[currentGroup] || []).join('\n');
-    emojiInput.value = (emojiGroups[currentGroup] || []).join('\n');
+  function loadLibTextarea() {
+    if (currentLibTab === 'cards') {
+      libTextarea.value = (groups[currentGroup] || []).join('\n');
+    } else if (currentLibTab === 'pat') {
+      libTextarea.value = (patGroups[currentGroup] || []).join('\n');
+    } else {
+      libTextarea.value = (emojiGroups[currentGroup] || []).join('\n');
+    }
   }
+
+  function refreshPatPreview() {
+    patPreviewList.innerHTML = '';
+    const list = getAllPatCards();
+    if (!list.length) {
+      patPreviewList.innerHTML = '<div class="lib-sub">暂无拍一拍字卡</div>';
+      return;
+    }
+    list.forEach(text => {
+      const item = document.createElement('div');
+      item.className = 'pat-list-item';
+      item.textContent = text;
+      patPreviewList.appendChild(item);
+    });
+  }
+
+  function saveLibCurrent() {
+    const lines = libTextarea.value.split('\n').map(s => s.trim()).filter(Boolean);
+    if (currentLibTab === 'cards') {
+      if (!lines.length) return alert('主字卡不能为空');
+      groups[currentGroup] = lines;
+    } else if (currentLibTab === 'pat') {
+      patGroups[currentGroup] = lines.length ? lines : defaultPat.slice();
+    } else {
+      emojiGroups[currentGroup] = lines.length ? lines : defaultEmoji.slice();
+    }
+    saveAll();
+    refreshPatPreview();
+    alert('已保存当前分组');
+  }
+
+  document.querySelectorAll('.lib-tab').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.lib-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentLibTab = btn.dataset.tab;
+      loadLibTextarea();
+    };
+  });
+
+  document.getElementById('saveLibBtn').onclick = saveLibCurrent;
 
   groupSelect.addEventListener('change', () => {
     currentGroup = groupSelect.value;
     if (!patGroups[currentGroup]) patGroups[currentGroup] = defaultPat.slice();
     if (!emojiGroups[currentGroup]) emojiGroups[currentGroup] = defaultEmoji.slice();
-    loadCurrentGroupInputs();
+    loadLibTextarea();
+    refreshPatPreview();
     localStorage.setItem(STORAGE_CURRENT_GROUP, currentGroup);
   });
 
@@ -1101,7 +1298,8 @@
     emojiGroups[trimmed] = defaultEmoji.slice();
     currentGroup = trimmed;
     refreshGroupSelect();
-    loadCurrentGroupInputs();
+    loadLibTextarea();
+    refreshPatPreview();
     saveAll();
   };
 
@@ -1135,9 +1333,27 @@
     delete emojiGroups[currentGroup];
     currentGroup = Object.keys(groups)[0];
     refreshGroupSelect();
-    loadCurrentGroupInputs();
+    loadLibTextarea();
+    refreshPatPreview();
     saveAll();
   };
+
+  function showPage(page) {
+    chatPage.classList.toggle('active', page === 'chat');
+    libraryPage.classList.toggle('active', page === 'library');
+    navChat.classList.toggle('active', page === 'chat');
+    navLibrary.classList.toggle('active', page === 'library');
+
+    if (page === 'library') {
+      refreshGroupSelect();
+      loadLibTextarea();
+      refreshPatPreview();
+    }
+  }
+
+  navChat.onclick = () => showPage('chat');
+  navLibrary.onclick = () => showPage('library');
+  backToChat.onclick = () => showPage('chat');
 
   document.getElementById('menuBtn').onclick = () => {
     titleInput.value = title;
@@ -1164,17 +1380,14 @@
     kaomojiProb.value = extraCfg.kaomojiProb;
     emojiMaxCount.value = extraCfg.emojiMaxCount;
 
-    refreshGroupSelect();
-    loadCurrentGroupInputs();
-
     setPreview(taAvatarPreview, taAvatar, title.slice(0, 1) || 'TA');
     setPreview(meAvatarPreview, meAvatar, '我');
     setPreview(bgPreview, bgImg, '背景');
 
-    panel.classList.add('show');
+    settingsPanel.classList.add('show');
   };
 
-  document.getElementById('closePanel').onclick = () => panel.classList.remove('show');
+  document.getElementById('closePanel').onclick = () => settingsPanel.classList.remove('show');
 
   document.getElementById('saveSettings').onclick = () => {
     const newTitle = titleInput.value.trim() || 'TA';
@@ -1182,16 +1395,12 @@
     const newMaxDelay = parseTimeText(maxDelayInput.value);
     const newMinCount = Number(minCountInput.value);
     const newMaxCount = Number(maxCountInput.value);
-    const lines = cardsInput.value.split('\n').map(s => s.trim()).filter(Boolean);
-    const patLines = patInput.value.split('\n').map(s => s.trim()).filter(Boolean);
-    const emojiLines = emojiInput.value.split('\n').map(s => s.trim()).filter(Boolean);
 
     const aMinDelay = parseTimeText(activeMinDelay.value);
     const aMaxDelay = parseTimeText(activeMaxDelay.value);
     const aMinCount = Number(activeMinCount.value);
     const aMaxCount = Number(activeMaxCount.value);
 
-    if (!lines.length) return alert('当前分组字卡不能为空');
     if (isNaN(newMinDelay) || isNaN(newMaxDelay)) return alert('回复时间格式不对，请写如 1秒 / 2分');
     if (isNaN(aMinDelay) || isNaN(aMaxDelay)) return alert('主动消息时间格式不对，请写如 10秒 / 5分');
     if (isNaN(newMinCount) || isNaN(newMaxCount) || newMinCount < 1 || newMaxCount < 1) return alert('回复条数至少 1 条');
@@ -1200,9 +1409,6 @@
     title = newTitle;
     delayRange = { min: newMinDelay, max: newMaxDelay };
     countRange = { min: newMinCount, max: newMaxCount };
-    groups[currentGroup] = lines;
-    patGroups[currentGroup] = patLines.length ? patLines : defaultPat.slice();
-    emojiGroups[currentGroup] = emojiLines.length ? emojiLines : defaultEmoji.slice();
 
     activeCfg = {
       enabled: activeEnable.value === '1',
@@ -1232,7 +1438,7 @@
     titleEl.textContent = title;
     render();
     scheduleActive();
-    panel.classList.remove('show');
+    settingsPanel.classList.remove('show');
     alert('设置已保存');
   };
 
@@ -1241,7 +1447,7 @@
       chat = [];
       saveAll();
       render();
-      panel.classList.remove('show');
+      settingsPanel.classList.remove('show');
     }
   };
 
@@ -1261,13 +1467,16 @@
   };
   document.getElementById('rpOpenClose').onclick = () => document.getElementById('rpOpenModal').classList.remove('show');
 
+  document.getElementById('patCancel').onclick = () => document.getElementById('patModal').classList.remove('show');
+
   render();
   scheduleActive();
- if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
- }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
 </script>
 </body>
 </html>
