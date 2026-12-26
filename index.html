@@ -303,6 +303,53 @@
     border: none; border-radius: 6px; padding: 7px 10px;
     background: #e8f4ec; color: #07a657; font-size: 12.5px; font-weight: 600;
   }
+
+  /* 备份页样式 */
+  .backup-page { flex: 1; overflow-y: auto; padding: 12px; background: #f5f5f5; }
+  .backup-card {
+    background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  .backup-card-title {
+    font-size: 15px; font-weight: 600; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .storage-top {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; color: #666; margin-bottom: 10px;
+  }
+  .storage-boxes {
+    display: flex; gap: 8px; margin-bottom: 10px;
+  }
+  .storage-box {
+    flex: 1; background: #f7f7f7; border-radius: 10px; padding: 10px 6px;
+    text-align: center;
+  }
+  .storage-box .icon { font-size: 18px; margin-bottom: 4px; }
+  .storage-box .value { font-size: 14px; font-weight: 600; color: #222; }
+  .storage-box .label { font-size: 11px; color: #888; margin-top: 2px; }
+  .storage-bar {
+    height: 8px; border-radius: 999px; background: #eee; overflow: hidden;
+  }
+  .storage-bar-inner {
+    height: 100%; background: #d9cbb5; width: 0%;
+  }
+  .backup-grid {
+    display: flex; gap: 10px;
+  }
+  .backup-action {
+    flex: 1; background: #fafafa; border: 1px solid #eee; border-radius: 12px;
+    padding: 12px; text-align: left; cursor: pointer;
+  }
+  .backup-action .b-icon {
+    width: 34px; height: 34px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; margin-bottom: 8px; color: #fff;
+  }
+  .backup-action .b-icon.full { background: #3b82f6; }
+  .backup-action .b-icon.chat { background: #10b981; }
+  .backup-action .b-name { font-size: 14px; font-weight: 600; }
+  .backup-action .b-sub { font-size: 11px; color: #888; margin-top: 3px; }
 </style>
 </head>
 <body>
@@ -337,6 +384,10 @@
     <button class="nav-item" id="navLibrary">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"/></svg>
       <span>字卡库</span>
+    </button>
+    <button class="nav-item" id="navBackup">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l4 4h-3v6h-2V7H8l4-4zm-7 12h14v4H5v-4z"/></svg>
+      <span>备份</span>
     </button>
   </div>
 </div>
@@ -381,6 +432,70 @@
       <div class="lib-title">拍一拍列表预览</div>
       <div class="lib-sub">点击聊天里对方头像，会弹出这个列表让你选择</div>
       <div id="patPreviewList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="backupPage">
+  <header>
+    <button class="back-btn" id="backToChatFromBackup">←</button>
+    <span>数据管理</span>
+  </header>
+
+  <div class="backup-page">
+    <div class="backup-card">
+      <div class="backup-card-title">🗄️ 存储用量</div>
+      <div class="storage-top">
+        <span>总占用</span>
+        <span id="totalStorageText">0 KB / ~5 MB (0%)</span>
+      </div>
+      <div class="storage-boxes">
+        <div class="storage-box">
+          <div class="icon">💬</div>
+          <div class="value" id="chatSizeText">0 B</div>
+          <div class="label">聊天记录</div>
+        </div>
+        <div class="storage-box">
+          <div class="icon">⚙️</div>
+          <div class="value" id="settingsSizeText">0 B</div>
+          <div class="label">设置数据</div>
+        </div>
+        <div class="storage-box">
+          <div class="icon">🖼️</div>
+          <div class="value" id="mediaSizeText">0 B</div>
+          <div class="label">图片媒体</div>
+        </div>
+      </div>
+      <div class="storage-bar">
+        <div class="storage-bar-inner" id="storageBarInner"></div>
+      </div>
+    </div>
+
+    <div class="backup-card">
+      <div class="backup-card-title">☁️ 备份与恢复</div>
+      <div class="backup-grid">
+        <button class="backup-action" id="exportFullBtn">
+          <div class="b-icon full">📚</div>
+          <div class="b-name">全量备份</div>
+          <div class="b-sub">所有设置与数据</div>
+        </button>
+        <button class="backup-action" id="exportChatBtn">
+          <div class="b-icon chat">💬</div>
+          <div class="b-name">聊天记录</div>
+          <div class="b-sub">消息内容单独备份</div>
+        </button>
+      </div>
+
+      <div class="modal-actions" style="margin-top:12px;">
+        <label class="file-btn" style="text-align:center;background:#e8f4ec;color:#07a657;font-weight:600;">
+          导入全量备份
+          <input type="file" id="importFullFile" accept="application/json,.json">
+        </label>
+        <label class="file-btn" style="text-align:center;background:#eef4ff;color:#2563eb;font-weight:600;">
+          导入聊天记录
+          <input type="file" id="importChatFile" accept="application/json,.json">
+        </label>
+      </div>
     </div>
   </div>
 </div>
@@ -699,9 +814,13 @@
 
   const chatPage = document.getElementById('chatPage');
   const libraryPage = document.getElementById('libraryPage');
+  const backupPage = document.getElementById('backupPage');
+
   const navChat = document.getElementById('navChat');
   const navLibrary = document.getElementById('navLibrary');
+  const navBackup = document.getElementById('navBackup');
   const backToChat = document.getElementById('backToChat');
+  const backToChatFromBackup = document.getElementById('backToChatFromBackup');
 
   const groupChips = document.getElementById('groupChips');
   const libTextarea = document.getElementById('libTextarea');
@@ -1291,19 +1410,26 @@
   function showPage(page) {
     chatPage.classList.toggle('active', page === 'chat');
     libraryPage.classList.toggle('active', page === 'library');
+    backupPage.classList.toggle('active', page === 'backup');
     navChat.classList.toggle('active', page === 'chat');
     navLibrary.classList.toggle('active', page === 'library');
+    navBackup.classList.toggle('active', page === 'backup');
 
     if (page === 'library') {
       renderGroupChips();
       loadLibTextarea();
       refreshPatPreview();
     }
+    if (page === 'backup') {
+      updateStorageStats();
+    }
   }
 
   navChat.onclick = () => showPage('chat');
   navLibrary.onclick = () => showPage('library');
+  navBackup.onclick = () => showPage('backup');
   backToChat.onclick = () => showPage('chat');
+  backToChatFromBackup.onclick = () => showPage('chat');
 
   document.getElementById('menuBtn').onclick = () => {
     titleInput.value = title;
@@ -1433,7 +1559,6 @@
     const lines = patEditTextarea.value.split('\n').map(s => s.trim()).filter(Boolean);
     if (!lines.length) return alert('拍一拍字卡不能为空');
 
-    // 统一放进当前分组，并清理其他分组，避免重复
     patGroups[currentGroup] = lines;
     Object.keys(patGroups).forEach(name => {
       if (name !== currentGroup) patGroups[name] = lines.slice();
@@ -1445,8 +1570,173 @@
     alert('拍一拍字卡已保存');
   };
 
+  // 备份功能
+  function bytesOf(str) {
+    try {
+      return new Blob([str]).size;
+    } catch (e) {
+      return str.length;
+    }
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function collectFullBackup() {
+    return {
+      type: 'full',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      data: {
+        groups,
+        patGroups,
+        emojiGroups,
+        currentGroup,
+        chat,
+        title,
+        delayRange,
+        countRange,
+        taAvatar,
+        meAvatar,
+        bgImg,
+        activeCfg,
+        rpCfg,
+        extraCfg
+      }
+    };
+  }
+
+  function updateStorageStats() {
+    const chatStr = JSON.stringify(chat);
+    const mediaStr = JSON.stringify({ taAvatar, meAvatar, bgImg });
+    const full = collectFullBackup();
+    const fullStr = JSON.stringify(full.data);
+
+    const chatBytes = bytesOf(chatStr);
+    const mediaBytes = bytesOf(mediaStr);
+    const settingsBytes = Math.max(0, bytesOf(fullStr) - chatBytes - mediaBytes);
+    const totalBytes = bytesOf(localStorage.getItem('my_chat_v1') || '') +
+      bytesOf(localStorage.getItem('my_cards_groups_v2') || '') +
+      bytesOf(localStorage.getItem('my_pat_groups_v1') || '') +
+      bytesOf(localStorage.getItem('my_emoji_groups_v1') || '') +
+      bytesOf(localStorage.getItem('my_ta_avatar_v1') || '') +
+      bytesOf(localStorage.getItem('my_me_avatar_v1') || '') +
+      bytesOf(localStorage.getItem('my_bg_v1') || '');
+
+    const maxBytes = 5 * 1024 * 1024;
+    const percent = Math.min(100, (totalBytes / maxBytes) * 100);
+
+    document.getElementById('chatSizeText').textContent = formatBytes(chatBytes);
+    document.getElementById('settingsSizeText').textContent = formatBytes(settingsBytes);
+    document.getElementById('mediaSizeText').textContent = formatBytes(mediaBytes);
+    document.getElementById('totalStorageText').textContent =
+      `${formatBytes(totalBytes)} / ~5 MB (${percent.toFixed(2)}%)`;
+    document.getElementById('storageBarInner').style.width = percent + '%';
+  }
+
+  function downloadJson(filename, obj) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  document.getElementById('exportFullBtn').onclick = () => {
+    const backup = collectFullBackup();
+    const name = `chat-full-backup-${Date.now()}.json`;
+    downloadJson(name, backup);
+  };
+
+  document.getElementById('exportChatBtn').onclick = () => {
+    const backup = {
+      type: 'chat',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      data: chat
+    };
+    const name = `chat-records-${Date.now()}.json`;
+    downloadJson(name, backup);
+  };
+
+  document.getElementById('importFullFile').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!parsed || parsed.type !== 'full' || !parsed.data) {
+          return alert('不是有效的全量备份文件');
+        }
+        const d = parsed.data;
+        groups = d.groups || groups;
+        patGroups = d.patGroups || patGroups;
+        emojiGroups = d.emojiGroups || emojiGroups;
+        currentGroup = d.currentGroup || Object.keys(groups)[0];
+        chat = d.chat || [];
+        title = d.title || 'TA';
+        delayRange = d.delayRange || delayRange;
+        countRange = d.countRange || countRange;
+        taAvatar = d.taAvatar || '';
+        meAvatar = d.meAvatar || '';
+        bgImg = d.bgImg || '';
+        activeCfg = d.activeCfg || activeCfg;
+        rpCfg = d.rpCfg || rpCfg;
+        extraCfg = d.extraCfg || extraCfg;
+        saveAll();
+        titleEl.textContent = title;
+        render();
+        renderGroupChips();
+        refreshPatPreview();
+        updateStorageStats();
+        scheduleActive();
+        alert('全量备份已恢复');
+      } catch (err) {
+        alert('恢复失败：文件格式不对');
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById('importChatFile').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        let newChat = null;
+        if (parsed && parsed.type === 'chat' && Array.isArray(parsed.data)) {
+          newChat = parsed.data;
+        } else if (Array.isArray(parsed)) {
+          newChat = parsed;
+        }
+        if (!newChat) return alert('不是有效的聊天记录备份文件');
+        chat = newChat;
+        saveAll();
+        render();
+        updateStorageStats();
+        alert('聊天记录已恢复');
+      } catch (err) {
+        alert('恢复失败：文件格式不对');
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
   render();
   renderGroupChips();
+  updateStorageStats();
   scheduleActive();
 
   if ('serviceWorker' in navigator) {
