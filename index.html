@@ -294,6 +294,15 @@
     margin-bottom: 6px; cursor: pointer; font-size: 13.5px;
   }
   .pat-list-item:active { background: #eee; }
+
+  .pat-edit-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .pat-edit-btn {
+    border: none; border-radius: 6px; padding: 7px 10px;
+    background: #e8f4ec; color: #07a657; font-size: 12.5px; font-weight: 600;
+  }
 </style>
 </head>
 <body>
@@ -541,10 +550,27 @@
 
 <div class="modal" id="patModal">
   <div class="modal-box">
-    <h3>选择拍一拍</h3>
+    <div class="pat-edit-top">
+      <h3 style="margin-bottom:0;">选择拍一拍</h3>
+      <button class="pat-edit-btn" id="openPatEditBtn">编辑拍一拍字卡</button>
+    </div>
+
     <div id="patList"></div>
+
     <div class="modal-actions">
       <button class="cancel" id="patCancel">取消</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="patEditModal">
+  <div class="modal-box">
+    <h3>编辑拍一拍字卡</h3>
+    <div class="lib-sub">每行一条，保存后立即生效（全部分组共用拍一拍抽取池）</div>
+    <textarea id="patEditTextarea" style="width:100%;height:200px;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:14px;"></textarea>
+    <div class="modal-actions">
+      <button class="cancel" id="patEditCancel">取消</button>
+      <button class="save" id="patEditSave">保存拍一拍字卡</button>
     </div>
   </div>
 </div>
@@ -680,6 +706,10 @@
   const groupChips = document.getElementById('groupChips');
   const libTextarea = document.getElementById('libTextarea');
   const patPreviewList = document.getElementById('patPreviewList');
+
+  const patModal = document.getElementById('patModal');
+  const patEditModal = document.getElementById('patEditModal');
+  const patEditTextarea = document.getElementById('patEditTextarea');
 
   let currentLibTab = 'cards';
 
@@ -969,7 +999,7 @@
     patListEl.innerHTML = '';
 
     if (!list.length) {
-      patListEl.innerHTML = '<div style="color:#888;font-size:13.5px;padding:10px;">字卡库还没有拍一拍字卡</div>';
+      patListEl.innerHTML = '<div style="color:#888;font-size:13.5px;padding:10px;">字卡库还没有拍一拍字卡，点右上角「编辑拍一拍字卡」添加</div>';
     } else {
       list.forEach(text => {
         const item = document.createElement('div');
@@ -977,12 +1007,12 @@
         item.textContent = text;
         item.onclick = () => {
           pushMsg({ from: 'me', type: 'pat', text });
-          document.getElementById('patModal').classList.remove('show');
+          patModal.classList.remove('show');
         };
         patListEl.appendChild(item);
       });
     }
-    document.getElementById('patModal').classList.add('show');
+    patModal.classList.add('show');
   }
 
   function taPatMe() {
@@ -1387,7 +1417,33 @@
   };
   document.getElementById('rpOpenClose').onclick = () => document.getElementById('rpOpenModal').classList.remove('show');
 
-  document.getElementById('patCancel').onclick = () => document.getElementById('patModal').classList.remove('show');
+  document.getElementById('patCancel').onclick = () => patModal.classList.remove('show');
+
+  document.getElementById('openPatEditBtn').onclick = () => {
+    patEditTextarea.value = getAllPatCards().join('\n');
+    patModal.classList.remove('show');
+    patEditModal.classList.add('show');
+  };
+
+  document.getElementById('patEditCancel').onclick = () => {
+    patEditModal.classList.remove('show');
+  };
+
+  document.getElementById('patEditSave').onclick = () => {
+    const lines = patEditTextarea.value.split('\n').map(s => s.trim()).filter(Boolean);
+    if (!lines.length) return alert('拍一拍字卡不能为空');
+
+    // 统一放进当前分组，并清理其他分组，避免重复
+    patGroups[currentGroup] = lines;
+    Object.keys(patGroups).forEach(name => {
+      if (name !== currentGroup) patGroups[name] = lines.slice();
+    });
+
+    saveAll();
+    refreshPatPreview();
+    patEditModal.classList.remove('show');
+    alert('拍一拍字卡已保存');
+  };
 
   render();
   renderGroupChips();
