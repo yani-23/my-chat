@@ -26,10 +26,10 @@
   .page.active { display: flex; }
 
   header {
-    height: 44px;
+    height: 46px;
     padding-top: env(safe-area-inset-top);
-    background: #ededed;
-    border-bottom: 1px solid #d6d6d6;
+    background: #f7f7f7;
+    border-bottom: 1px solid #ddd;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -44,111 +44,58 @@
     font-size: 20px; color: #333; width: 34px; height: 34px;
     display: flex; align-items: center; justify-content: center;
   }
-  #titleWrap { max-width: 65%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .right-menu-btn {
+    position: absolute; right: 8px; border: none; background: none;
+    font-size: 20px; color: #333; width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #titleWrap { max-width: 60%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   #chat {
-    flex: 1;
-    overflow-y: auto;
-    padding: 8px 8px 10px;
+    flex: 1; overflow-y: auto; padding: 8px 8px 10px;
     -webkit-overflow-scrolling: touch;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    background-size: cover; background-position: center; background-repeat: no-repeat;
     background-color: #ededed;
   }
 
-  .msg-row {
-    display: flex;
-    margin-bottom: 12px;
-    align-items: flex-start;
-    width: 100%;
-  }
+  .msg-row { display: flex; margin-bottom: 12px; align-items: flex-start; width: 100%; }
   .msg-row.me { flex-direction: row-reverse; }
-
-  .avatar-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 38px;
-    flex-shrink: 0;
-  }
-
+  .avatar-col { display: flex; flex-direction: column; align-items: center; width: 38px; flex-shrink: 0; }
   .avatar {
-    width: 36px; height: 36px; border-radius: 5px;
-    background: #bbb; color: #fff; font-size: 13px;
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden; cursor: pointer;
+    width: 36px; height: 36px; border-radius: 5px; background: #bbb; color: #fff; font-size: 13px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer;
   }
   .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .msg-row.me .avatar { background: #07c160; cursor: default; }
-
-  .avatar-time {
-    margin-top: 3px; font-size: 9px; color: #999;
-    white-space: nowrap; text-align: center; line-height: 1.1;
-  }
-
-  .msg-body {
-    display: flex; flex-direction: column;
-    max-width: calc(100% - 86px);
-    margin: 0 6px;
-  }
+  .avatar-time { margin-top: 3px; font-size: 9px; color: #999; white-space: nowrap; text-align: center; line-height: 1.1; }
+  .msg-body { display: flex; flex-direction: column; max-width: calc(100% - 86px); margin: 0 6px; }
   .msg-row.me .msg-body { align-items: flex-end; }
 
   .bubble {
-    padding: 8px 10px; border-radius: 5px;
-    font-size: 14.5px; line-height: 1.45; word-break: break-word;
-    background: #fff; max-width: 100%;
+    padding: 8px 10px; border-radius: 5px; font-size: 14.5px; line-height: 1.45;
+    word-break: break-word; background: #fff; max-width: 100%;
   }
   .msg-row.me .bubble { background: #95ec69; }
 
-  .pat-tip {
-    font-size: 11.5px; color: #999; text-align: center;
-    margin: 2px 0 10px; width: 100%;
-  }
+  .pat-tip { font-size: 11.5px; color: #999; text-align: center; margin: 2px 0 10px; width: 100%; }
 
-  .rp-card {
-    width: 200px; max-width: 100%;
-    border-radius: 5px; overflow: hidden;
-    cursor: pointer; user-select: none;
-  }
-
-  .rp-main {
-    background: #a9473b; color: #fff;
-    padding: 10px 10px 9px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .rp-card.opened .rp-main,
-  .rp-card.returned .rp-main { background: #b9b3ad; }
-
+  .rp-card { width: 200px; max-width: 100%; border-radius: 5px; overflow: hidden; cursor: pointer; user-select: none; }
+  .rp-main { background: #a9473b; color: #fff; padding: 10px 10px 9px; display: flex; align-items: center; gap: 8px; }
+  .rp-card.opened .rp-main, .rp-card.returned .rp-main { background: #b9b3ad; }
   .rp-envelope { width: 32px; height: 32px; flex-shrink: 0; }
   .rp-envelope svg { width: 100%; height: 100%; display: block; }
-
   .rp-info { flex: 1; min-width: 0; }
   .rp-title { font-size: 12px; opacity: .95; margin-bottom: 1px; }
-  .rp-amount {
-    font-size: 19px; font-weight: 500; line-height: 1.2;
-    display: flex; align-items: baseline;
-  }
+  .rp-amount { font-size: 19px; font-weight: 500; line-height: 1.2; display: flex; align-items: baseline; }
   .rp-amount small { font-size: 12px; margin-right: 2px; }
-  .rp-bless {
-    font-size: 11.5px; opacity: .92; margin-top: 2px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
+  .rp-bless { font-size: 11.5px; opacity: .92; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .rp-bottom {
-    background: #f2f2f2; color: #555;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 5px 9px; font-size: 11.5px;
-  }
+  .rp-bottom { background: #f2f2f2; color: #555; display: flex; align-items: center; justify-content: space-between; padding: 5px 9px; font-size: 11.5px; }
   .rp-bottom .rp-status { display: flex; align-items: center; gap: 4px; color: #b04c41; }
   .rp-bottom .rp-time { color: #999; font-size: 10.5px; }
   .rp-card.opened .rp-bottom .rp-status { color: #07c160; }
   .rp-card.returned .rp-bottom .rp-status { color: #888; }
-  .rp-bottom .dot {
-    width: 13px; height: 13px; border-radius: 50%;
-    background: #b04c41; color: #fff; font-size: 8px;
-    display: flex; align-items: center; justify-content: center;
-  }
+  .rp-bottom .dot { width: 13px; height: 13px; border-radius: 50%; background: #b04c41; color: #fff; font-size: 8px; display: flex; align-items: center; justify-content: center; }
   .rp-card.opened .rp-bottom .dot { background: #07c160; }
   .rp-card.returned .rp-bottom .dot { background: #999; }
 
@@ -159,135 +106,152 @@
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     display: flex; gap: 6px; flex-shrink: 0; align-items: center;
   }
-  #packetBtn {
-    border: none; background: none;
-    width: 34px; height: 34px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    color: #d94336;
-  }
+  #packetBtn { border: none; background: none; width: 34px; height: 34px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #d94336; }
   #packetBtn svg { width: 24px; height: 24px; display: block; }
-
-  #input {
-    flex: 1; border: none; border-radius: 4px; padding: 8px 10px;
-    font-size: 14.5px; outline: none; background: #fff;
-    height: 34px;
-  }
-  #send {
-    border: none; border-radius: 4px;
-    background: #07c160; color: #fff;
-    padding: 0 12px; height: 34px; font-size: 14px; font-weight: 600;
-  }
+  #input { flex: 1; border: none; border-radius: 4px; padding: 8px 10px; font-size: 14.5px; outline: none; background: #fff; height: 34px; }
+  #send { border: none; border-radius: 4px; background: #07c160; color: #fff; padding: 0 12px; height: 34px; font-size: 14px; font-weight: 600; }
   #send:active { background: #06ad56; }
 
   .bottom-nav {
     display: flex; background: #f7f7f7; border-top: 1px solid #ddd;
-    padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
-    flex-shrink: 0;
+    padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); flex-shrink: 0;
   }
   .nav-item {
-    flex: 1; display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    border: none; background: none; font-size: 11px; color: #666;
-    padding: 3px 0; gap: 1px;
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: none; background: none; font-size: 11px; color: #666; padding: 3px 0; gap: 1px;
   }
   .nav-item.active { color: #07c160; font-weight: 600; }
   .nav-item svg { width: 20px; height: 20px; }
 
-  .modal {
-    position: fixed; inset: 0; background: rgba(0,0,0,.4);
-    display: none; align-items: flex-end; z-index: 20;
-  }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: none; align-items: flex-end; z-index: 20; }
   .modal.show { display: flex; }
-  .modal-box {
-    background: #fff; width: 100%; border-radius: 12px 12px 0 0;
-    padding: 14px; max-height: 85vh; overflow-y: auto;
-  }
+  .modal-box { background: #fff; width: 100%; border-radius: 12px 12px 0 0; padding: 14px; max-height: 85vh; overflow-y: auto; }
   .modal-box h3 { font-size: 15px; margin-bottom: 10px; }
   .modal-box label { display: block; font-size: 13px; color: #555; margin: 10px 0 5px; }
-  .modal-box input[type="text"],
-  .modal-box input[type="number"],
-  .modal-box textarea,
-  .modal-box select {
-    width: 100%; border: 1px solid #ddd; border-radius: 6px;
-    padding: 9px; font-size: 13.5px; background: #fff;
+  .modal-box input[type="text"], .modal-box input[type="number"], .modal-box textarea, .modal-box select {
+    width: 100%; border: 1px solid #ddd; border-radius: 6px; padding: 9px; font-size: 13.5px; background: #fff;
   }
   .modal-box textarea { height: 110px; resize: vertical; }
 
   .row2 { display: flex; gap: 8px; }
   .row2 > div { flex: 1; }
   .row2 input, .row2 select { width: 100%; }
+  .row-time { display: flex; gap: 6px; align-items: center; }
+  .row-time input { flex: 1; }
+  .row-time select { width: 68px; flex-shrink: 0; }
 
-  .mini-btn {
-    border: none; border-radius: 6px; padding: 7px 9px;
-    font-size: 12.5px; background: #eee; color: #333; flex-shrink: 0;
-  }
+  .mini-btn { border: none; border-radius: 6px; padding: 7px 9px; font-size: 12.5px; background: #eee; color: #333; flex-shrink: 0; }
   .mini-btn.danger-mini { background: #ffecec; color: #d93025; }
 
   .avatar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .avatar-preview {
-    width: 40px; height: 40px; border-radius: 6px; background: #ddd;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; color: #666; overflow: hidden; flex-shrink: 0;
-  }
+  .avatar-preview { width: 40px; height: 40px; border-radius: 6px; background: #ddd; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #666; overflow: hidden; flex-shrink: 0; }
   .avatar-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  .file-btn {
-    display: inline-block; padding: 7px 10px; border-radius: 6px;
-    background: #eee; color: #333; font-size: 13px;
-  }
+  .file-btn { display: inline-block; padding: 7px 10px; border-radius: 6px; background: #eee; color: #333; font-size: 13px; }
   .file-btn input { display: none; }
 
   .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
-  .modal-actions button {
-    flex: 1; padding: 9px; border-radius: 6px; border: none; font-size: 14px;
-  }
+  .modal-actions button { flex: 1; padding: 9px; border-radius: 6px; border: none; font-size: 14px; }
   .save { background: #07c160; color: #fff; }
   .cancel { background: #eee; color: #333; }
   .danger { background: #ff4d4f; color: #fff; margin-top: 10px; width: 100%; padding: 9px; border: none; border-radius: 6px; }
 
-  .rp-modal {
-    position: fixed; inset: 0; background: rgba(0,0,0,.45);
-    display: none; align-items: center; justify-content: center; z-index: 30;
-  }
+  .rp-modal { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 30; }
   .rp-modal.show { display: flex; }
   .rp-box { width: 86%; max-width: 330px; background: #fff; border-radius: 12px; padding: 14px; }
   .rp-box h3 { font-size: 16px; margin-bottom: 10px; text-align: center; }
   .rp-box input { width: 100%; border: 1px solid #ddd; border-radius: 6px; padding: 9px; font-size: 13.5px; margin-bottom: 8px; }
-
-  .rp-open-box {
-    width: 80%; max-width: 310px; background: #a9473b; color: #fff;
-    border-radius: 14px; padding: 20px 16px; text-align: center;
-  }
+  .rp-open-box { width: 80%; max-width: 310px; background: #a9473b; color: #fff; border-radius: 14px; padding: 20px 16px; text-align: center; }
   .rp-open-box .big { font-size: 26px; font-weight: 700; margin: 8px 0; }
   .rp-open-box button { margin-top: 12px; padding: 7px 16px; border: none; border-radius: 18px; background: #fff; color: #a9473b; font-weight: 600; }
 
-  .library-page { flex: 1; overflow-y: auto; padding: 10px 10px 70px; background: #f5f5f5; }
+  .library-page, .data-page { flex: 1; overflow-y: auto; padding: 10px 10px 80px; background: #f5f5f5; }
+
+  /* 新版字卡库 */
+  .lib-top-tabs {
+    display: flex; gap: 6px; background: #e8e8e8; padding: 4px; border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .lib-top-tab {
+    flex: 1; border: none; border-radius: 9px; padding: 8px; font-size: 13px;
+    background: transparent; color: #555; font-weight: 600;
+  }
+  .lib-top-tab.active { background: #fff; color: #111; }
+
+  .lib-search-row {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+  }
+  .lib-search-input {
+    flex: 1; border: 1px solid #ddd; border-radius: 999px;
+    padding: 9px 14px; font-size: 13.5px; background: #fff;
+  }
+  .lib-count {
+    font-size: 13px; color: #555; white-space: nowrap;
+  }
+  .lib-add-circle {
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid #ccc;
+    background: #fff; font-size: 22px; color: #333;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .lib-select-btn {
+    border: 1px solid #ddd; background: #fff; border-radius: 999px;
+    padding: 6px 14px; font-size: 13px; color: #333;
+    margin-bottom: 10px;
+  }
+
+  .lib-type-row, .lib-group-row {
+    display: flex; gap: 6px; overflow-x: auto; margin-bottom: 8px;
+    padding-bottom: 2px;
+  }
+  .lib-pill {
+    border: 1px solid #ddd; background: #fff; color: #333;
+    border-radius: 999px; padding: 7px 12px; font-size: 12.5px;
+    white-space: nowrap; display: flex; align-items: center; gap: 4px;
+  }
+  .lib-pill.active {
+    background: #191919; color: #fff; border-color: #191919;
+  }
+
+  .lib-group-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 4px; border-bottom: 1px solid #e5e5e5; margin-top: 6px;
+  }
+  .lib-group-header .left {
+    display: flex; align-items: baseline; gap: 6px;
+  }
+  .lib-group-name { font-size: 15px; font-weight: 700; }
+  .lib-group-count { font-size: 12.5px; color: #888; }
+  .lib-group-header .actions {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .group-action-btn {
+    border: none; background: none; font-size: 13px; color: #333;
+    display: flex; align-items: center; gap: 3px; padding: 4px;
+  }
+  .group-action-btn.danger { color: #d93025; }
+
+  .card-list-item {
+    background: #fff; border-radius: 10px; padding: 14px 12px;
+    margin-bottom: 8px; display: flex; align-items: center;
+    justify-content: space-between; gap: 8px;
+  }
+  .card-text {
+    flex: 1; font-size: 15px; font-weight: 600; word-break: break-word;
+  }
+  .card-text.hidden-card { color: #aaa; text-decoration: line-through; }
+  .card-icons {
+    display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+  }
+  .icon-action {
+    border: none; background: none; font-size: 16px; color: #777;
+    padding: 2px; display: flex; align-items: center; justify-content: center;
+  }
+  .icon-action.danger { color: #d93025; }
+  .icon-action.hidden-eye { color: #bbb; }
+
   .lib-card { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
   .lib-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
   .lib-sub { font-size: 11.5px; color: #888; margin-bottom: 6px; }
-
-  .group-chips {
-    display: flex; gap: 6px; overflow-x: auto;
-    padding: 3px 0 6px; margin-bottom: 4px;
-  }
-  .group-chip {
-    border: 1px solid #ddd; border-radius: 999px;
-    padding: 7px 12px; background: #fff; color: #333;
-    font-size: 12.5px; white-space: nowrap;
-    display: flex; align-items: center; gap: 5px;
-  }
-  .group-chip.active { background: #3b6f9e; color: #fff; border-color: #3b6f9e; }
-  .group-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: #e5484d; display: inline-block; }
-  .group-chip.active .dot { background: #fff; }
-
-  .group-actions { display: flex; gap: 6px; margin-top: 5px; }
-
-  .lib-tab-row { display: flex; gap: 6px; margin-bottom: 8px; }
-  .lib-tab {
-    flex: 1; border: none; border-radius: 10px; padding: 9px;
-    background: #eee; color: #333; font-size: 13px;
-  }
-  .lib-tab.active { background: #07c160; color: #fff; font-weight: 600; }
 
   .pat-list-item {
     padding: 10px; border-radius: 8px; background: #f7f7f7;
@@ -295,65 +259,46 @@
   }
   .pat-list-item:active { background: #eee; }
 
-  .pat-edit-top {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 8px;
-  }
-  .pat-edit-btn {
-    border: none; border-radius: 6px; padding: 7px 10px;
-    background: #e8f4ec; color: #07a657; font-size: 12.5px; font-weight: 600;
-  }
+  .pat-edit-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .pat-edit-btn { border: none; border-radius: 6px; padding: 7px 10px; background: #e8f4ec; color: #07a657; font-size: 12.5px; font-weight: 600; }
 
-  /* 备份页样式 */
-  .backup-page { flex: 1; overflow-y: auto; padding: 12px; background: #f5f5f5; }
-  .backup-card {
-    background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 14px;
-    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  /* 数据管理页 */
+  .data-card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .data-title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .data-title { font-size: 15px; font-weight: 600; color: #555; }
+  .data-usage { font-size: 12.5px; color: #a98765; }
+  .data-stats { display: flex; gap: 8px; }
+  .data-stat { flex: 1; background: #f7f7f7; border-radius: 10px; padding: 12px 6px; text-align: center; }
+  .data-stat .ico { font-size: 18px; margin-bottom: 4px; }
+  .data-stat .big { font-size: 16px; font-weight: 700; }
+  .data-stat .label { font-size: 11.5px; color: #888; margin-top: 2px; }
+  .data-progress { height: 6px; border-radius: 99px; background: #eee; margin-top: 12px; overflow: hidden; }
+  .data-progress > div { height: 100%; width: 0%; background: #c9a47a; border-radius: 99px; }
+  .data-section-title { font-size: 13px; color: #666; margin: 6px 2px 8px; display: flex; align-items: center; gap: 6px; }
+  .data-grid { display: flex; gap: 10px; }
+  .data-action { flex: 1; background: #fff; border-radius: 14px; padding: 14px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
+  .data-action .icon-box { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff; }
+  .icon-blue { background: #3d74d9; }
+  .icon-green { background: #1ea87a; }
+  .data-action .name { font-size: 14.5px; font-weight: 600; }
+  .data-action .desc { font-size: 11.5px; color: #999; }
+  .data-action .arrow { align-self: flex-end; color: #bbb; font-size: 18px; margin-top: -18px; }
+  .data-danger-btn { background: #fff; border: none; width: 100%; padding: 13px; border-radius: 12px; color: #d93025; font-size: 14px; font-weight: 600; margin-top: 10px; }
+
+  /* 菜单列表弹窗 */
+  .menu-list-item {
+    padding: 14px 4px; border-bottom: 1px solid #eee;
+    font-size: 15px; display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer;
   }
-  .backup-card-title {
-    font-size: 15px; font-weight: 600; margin-bottom: 10px;
-    display: flex; align-items: center; gap: 6px;
-  }
-  .storage-top {
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 13px; color: #666; margin-bottom: 10px;
-  }
-  .storage-boxes {
-    display: flex; gap: 8px; margin-bottom: 10px;
-  }
-  .storage-box {
-    flex: 1; background: #f7f7f7; border-radius: 10px; padding: 10px 6px;
-    text-align: center;
-  }
-  .storage-box .icon { font-size: 18px; margin-bottom: 4px; }
-  .storage-box .value { font-size: 14px; font-weight: 600; color: #222; }
-  .storage-box .label { font-size: 11px; color: #888; margin-top: 2px; }
-  .storage-bar {
-    height: 8px; border-radius: 999px; background: #eee; overflow: hidden;
-  }
-  .storage-bar-inner {
-    height: 100%; background: #d9cbb5; width: 0%;
-  }
-  .backup-grid {
-    display: flex; gap: 10px;
-  }
-  .backup-action {
-    flex: 1; background: #fafafa; border: 1px solid #eee; border-radius: 12px;
-    padding: 12px; text-align: left; cursor: pointer;
-  }
-  .backup-action .b-icon {
-    width: 34px; height: 34px; border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px; margin-bottom: 8px; color: #fff;
-  }
-  .backup-action .b-icon.full { background: #3b82f6; }
-  .backup-action .b-icon.chat { background: #10b981; }
-  .backup-action .b-name { font-size: 14px; font-weight: 600; }
-  .backup-action .b-sub { font-size: 11px; color: #888; margin-top: 3px; }
+  .menu-list-item:last-child { border-bottom: none; }
+  .menu-list-item.danger { color: #d93025; font-weight: 600; justify-content: center; }
+  .menu-list-item .sub { font-size: 12px; color: #888; font-weight: 400; }
 </style>
 </head>
 <body>
 
+<!-- 聊天页 -->
 <div class="page active" id="chatPage">
   <header>
     <button id="menuBtn">☰</button>
@@ -385,121 +330,116 @@
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"/></svg>
       <span>字卡库</span>
     </button>
-    <button class="nav-item" id="navBackup">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l4 4h-3v6h-2V7H8l4-4zm-7 12h14v4H5v-4z"/></svg>
-      <span>备份</span>
+    <button class="nav-item" id="navData">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm1 14h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+      <span>数据</span>
     </button>
   </div>
 </div>
 
+<!-- 字卡库页 -->
 <div class="page" id="libraryPage">
   <header>
     <button class="back-btn" id="backToChat">←</button>
     <span>字卡库</span>
+    <button class="right-menu-btn" id="libMoreBtn">⋮</button>
   </header>
 
   <div class="library-page">
-    <div class="lib-card">
-      <div class="lib-title">分组管理</div>
-      <div class="lib-sub">分组只是分类，抽卡从全部分组里抽</div>
-
-      <div class="group-chips" id="groupChips"></div>
-
-      <div class="group-actions">
-        <button class="mini-btn" id="addGroupBtn">新增分组</button>
-        <button class="mini-btn" id="renameGroupBtn">重命名</button>
-        <button class="mini-btn danger-mini" id="delGroupBtn">删除分组</button>
-      </div>
+    <div class="lib-top-tabs">
+      <button class="lib-top-tab active" data-top="public">公用字卡</button>
+      <button class="lib-top-tab" data-top="pat">拍一拍</button>
+      <button class="lib-top-tab" data-top="emoji">emoji / 颜文字</button>
     </div>
 
-    <div class="lib-card">
-      <div class="lib-title">当前分组内容</div>
-
-      <div class="lib-tab-row">
-        <button class="lib-tab active" data-tab="cards">主字卡</button>
-        <button class="lib-tab" data-tab="pat">拍一拍</button>
-        <button class="lib-tab" data-tab="emoji">emoji / 颜文字</button>
-      </div>
-
-      <textarea id="libTextarea" style="width:100%;height:200px;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:14px;"></textarea>
-
-      <div class="modal-actions">
-        <button class="save" id="saveLibBtn">保存当前分组</button>
-      </div>
+    <div class="lib-search-row">
+      <input class="lib-search-input" id="libSearchInput" placeholder="搜索字卡">
+      <span class="lib-count" id="libCountText">共 0 张</span>
+      <button class="lib-add-circle" id="libAddCircleBtn">＋</button>
     </div>
 
-    <div class="lib-card">
-      <div class="lib-title">拍一拍列表预览</div>
-      <div class="lib-sub">点击聊天里对方头像，会弹出这个列表让你选择</div>
-      <div id="patPreviewList"></div>
-    </div>
+    <button class="lib-select-btn" id="libSelectModeBtn">选择</button>
+
+    <div class="lib-type-row" id="libTypeRow"></div>
+    <div class="lib-group-row" id="libGroupRow"></div>
+
+    <div id="libListContainer"></div>
   </div>
 </div>
 
-<div class="page" id="backupPage">
+<!-- 数据管理页 -->
+<div class="page" id="dataPage">
   <header>
-    <button class="back-btn" id="backToChatFromBackup">←</button>
+    <button class="back-btn" id="backFromData">←</button>
     <span>数据管理</span>
   </header>
 
-  <div class="backup-page">
-    <div class="backup-card">
-      <div class="backup-card-title">🗄️ 存储用量</div>
-      <div class="storage-top">
-        <span>总占用</span>
-        <span id="totalStorageText">0 KB / ~5 MB (0%)</span>
+  <div class="data-page">
+    <div class="data-card">
+      <div class="data-title-row">
+        <div class="data-title">存储用量</div>
+        <div class="data-usage" id="storageUsageText">计算中...</div>
       </div>
-      <div class="storage-boxes">
-        <div class="storage-box">
-          <div class="icon">💬</div>
-          <div class="value" id="chatSizeText">0 B</div>
+      <div class="data-stats">
+        <div class="data-stat">
+          <div class="ico">💬</div>
+          <div class="big" id="chatSizeText">0 B</div>
           <div class="label">聊天记录</div>
         </div>
-        <div class="storage-box">
-          <div class="icon">⚙️</div>
-          <div class="value" id="settingsSizeText">0 B</div>
+        <div class="data-stat">
+          <div class="ico">⚙️</div>
+          <div class="big" id="settingsSizeText">0 B</div>
           <div class="label">设置数据</div>
         </div>
-        <div class="storage-box">
-          <div class="icon">🖼️</div>
-          <div class="value" id="mediaSizeText">0 B</div>
+        <div class="data-stat">
+          <div class="ico">🖼️</div>
+          <div class="big" id="mediaSizeText">0 B</div>
           <div class="label">图片媒体</div>
         </div>
       </div>
-      <div class="storage-bar">
-        <div class="storage-bar-inner" id="storageBarInner"></div>
+      <div class="data-progress"><div id="storageProgressBar"></div></div>
+    </div>
+
+    <div class="data-section-title">☁️ 备份与恢复</div>
+
+    <div class="data-grid">
+      <div class="data-action" id="exportAllBtn">
+        <div class="icon-box icon-blue">📦</div>
+        <div class="name">全量备份</div>
+        <div class="desc">所有设置与数据</div>
+        <div class="arrow">›</div>
+      </div>
+      <div class="data-action" id="exportChatBtn">
+        <div class="icon-box icon-green">💬</div>
+        <div class="name">聊天记录</div>
+        <div class="desc">消息内容单独备份</div>
+        <div class="arrow">›</div>
       </div>
     </div>
 
-    <div class="backup-card">
-      <div class="backup-card-title">☁️ 备份与恢复</div>
-      <div class="backup-grid">
-        <button class="backup-action" id="exportFullBtn">
-          <div class="b-icon full">📚</div>
-          <div class="b-name">全量备份</div>
-          <div class="b-sub">所有设置与数据</div>
-        </button>
-        <button class="backup-action" id="exportChatBtn">
-          <div class="b-icon chat">💬</div>
-          <div class="b-name">聊天记录</div>
-          <div class="b-sub">消息内容单独备份</div>
-        </button>
+    <div class="data-grid" style="margin-top:10px;">
+      <div class="data-action" id="importAllBtn">
+        <div class="icon-box icon-blue">📥</div>
+        <div class="name">恢复全量</div>
+        <div class="desc">导入全量备份文件</div>
+        <div class="arrow">›</div>
       </div>
-
-      <div class="modal-actions" style="margin-top:12px;">
-        <label class="file-btn" style="text-align:center;background:#e8f4ec;color:#07a657;font-weight:600;">
-          导入全量备份
-          <input type="file" id="importFullFile" accept="application/json,.json">
-        </label>
-        <label class="file-btn" style="text-align:center;background:#eef4ff;color:#2563eb;font-weight:600;">
-          导入聊天记录
-          <input type="file" id="importChatFile" accept="application/json,.json">
-        </label>
+      <div class="data-action" id="importChatBtn">
+        <div class="icon-box icon-green">📥</div>
+        <div class="name">恢复聊天</div>
+        <div class="desc">导入聊天备份文件</div>
+        <div class="arrow">›</div>
       </div>
     </div>
+
+    <input type="file" id="importAllFile" accept="application/json,.json" style="display:none">
+    <input type="file" id="importChatFile" accept="application/json,.json" style="display:none">
+
+    <button class="data-danger-btn" id="dataClearChatBtn">清空聊天记录</button>
   </div>
 </div>
 
+<!-- 设置面板 -->
 <div class="modal" id="settingsPanel">
   <div class="modal-box">
     <h3>设置</h3>
@@ -525,15 +465,27 @@
       <label class="file-btn">选择背景<input type="file" id="bgFile" accept="image/*"></label>
     </div>
 
-    <label>回复时间范围（单位：秒 或 分）</label>
+    <label>回复时间范围</label>
     <div class="row2">
       <div>
         <label>最短回复时间</label>
-        <input type="text" id="minDelayInput" placeholder="例如 1秒">
+        <div class="row-time">
+          <input type="number" id="minDelayInput" placeholder="数字">
+          <select id="minDelayUnit">
+            <option value="sec">秒</option>
+            <option value="min">分</option>
+          </select>
+        </div>
       </div>
       <div>
         <label>最长回复时间</label>
-        <input type="text" id="maxDelayInput" placeholder="例如 2分">
+        <div class="row-time">
+          <input type="number" id="maxDelayInput" placeholder="数字">
+          <select id="maxDelayUnit">
+            <option value="sec">秒</option>
+            <option value="min">分</option>
+          </select>
+        </div>
       </div>
     </div>
 
@@ -566,11 +518,23 @@
     <div class="row2" style="margin-top:8px;">
       <div>
         <label>最短间隔时间</label>
-        <input type="text" id="activeMinDelay" placeholder="例如 10秒">
+        <div class="row-time">
+          <input type="number" id="activeMinDelay" placeholder="数字">
+          <select id="activeMinDelayUnit">
+            <option value="sec">秒</option>
+            <option value="min">分</option>
+          </select>
+        </div>
       </div>
       <div>
         <label>最长间隔时间</label>
-        <input type="text" id="activeMaxDelay" placeholder="例如 5分">
+        <div class="row-time">
+          <input type="number" id="activeMaxDelay" placeholder="数字">
+          <select id="activeMaxDelayUnit">
+            <option value="sec">秒</option>
+            <option value="min">分</option>
+          </select>
+        </div>
       </div>
     </div>
     <div class="row2" style="margin-top:8px;">
@@ -642,6 +606,7 @@
   </div>
 </div>
 
+<!-- 发红包弹窗 -->
 <div class="rp-modal" id="rpModal">
   <div class="rp-box">
     <h3>发红包</h3>
@@ -654,6 +619,7 @@
   </div>
 </div>
 
+<!-- 拆红包弹窗 -->
 <div class="rp-modal" id="rpOpenModal">
   <div class="rp-open-box">
     <div>红包</div>
@@ -663,21 +629,21 @@
   </div>
 </div>
 
+<!-- 拍一拍弹窗 -->
 <div class="modal" id="patModal">
   <div class="modal-box">
     <div class="pat-edit-top">
       <h3 style="margin-bottom:0;">选择拍一拍</h3>
       <button class="pat-edit-btn" id="openPatEditBtn">编辑拍一拍字卡</button>
     </div>
-
     <div id="patList"></div>
-
     <div class="modal-actions">
       <button class="cancel" id="patCancel">取消</button>
     </div>
   </div>
 </div>
 
+<!-- 拍一拍编辑弹窗 -->
 <div class="modal" id="patEditModal">
   <div class="modal-box">
     <h3>编辑拍一拍字卡</h3>
@@ -690,10 +656,97 @@
   </div>
 </div>
 
+<!-- 字卡库操作菜单 -->
+<div class="modal" id="libOpsModal">
+  <div class="modal-box">
+    <div class="pat-edit-top">
+      <h3 style="margin-bottom:0;">字卡库操作</h3>
+      <button class="cancel" id="libOpsCloseBtn" style="flex:none;padding:4px 10px;">×</button>
+    </div>
+
+    <div class="menu-list-item" id="libImportJsonBtn">导入字卡（JSON）</div>
+    <div class="menu-list-item" id="libExportCurrentBtn">导出当前分组（JSON）<span class="sub">仅当前</span></div>
+    <div class="menu-list-item" id="libExportAllBtn">导出全部分组（JSON）<span class="sub">全部</span></div>
+    <div class="menu-list-item" id="libBatchAddBtn">+ 批量添加</div>
+    <div class="menu-list-item" id="libManageGroupsBtn">管理分组<span class="sub">改名 · 删除 · 停用</span></div>
+    <div class="menu-list-item" id="libBatchManageBtn">批量管理<span class="sub">长按字卡也可</span></div>
+    <div class="menu-list-item danger" id="libClearAllBtn">清空全部字卡</div>
+  </div>
+</div>
+
+<!-- 添加字卡页面（图4） -->
+<div class="modal" id="addCardsModal">
+  <div class="modal-box" style="max-height: 90vh;">
+    <div class="pat-edit-top">
+      <h3 id="addCardsTitle" style="margin-bottom:0;">往「默认分组」加字卡</h3>
+      <button class="cancel" id="addCardsCloseBtn" style="flex:none;padding:4px 10px;">×</button>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <span style="font-size:13px;color:#666;">加进哪一组</span>
+      <button class="mini-btn" id="addCardsManageGroupBtn">管理分组</button>
+    </div>
+
+    <div class="lib-group-row" id="addCardsGroupRow"></div>
+
+    <textarea id="addCardsTextarea" placeholder="一行一张字卡" style="width:100%;height:220px;border:1px solid #ddd;border-radius:10px;padding:12px;font-size:14px;"></textarea>
+    <div class="lib-sub" style="margin-top:6px;">可一次粘贴多行，一行进一张；这一组里已经有一模一样的自动跳过。</div>
+
+    <div class="modal-actions">
+      <button class="save" id="addCardsConfirmBtn">添加</button>
+      <button class="cancel" id="addCardsCancelBtn">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 编辑单条字卡弹窗 -->
+<div class="modal" id="editCardModal">
+  <div class="modal-box">
+    <h3>编辑字卡</h3>
+    <textarea id="editCardTextarea" style="width:100%;height:100px;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:14px;"></textarea>
+    <div class="modal-actions">
+      <button class="cancel" id="editCardCancelBtn">取消</button>
+      <button class="save" id="editCardSaveBtn">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 管理分组弹窗 -->
+<div class="modal" id="manageGroupsModal">
+  <div class="modal-box">
+    <div class="pat-edit-top">
+      <h3 style="margin-bottom:0;">管理分组</h3>
+      <button class="cancel" id="manageGroupsCloseBtn" style="flex:none;padding:4px 10px;">×</button>
+    </div>
+    <div id="manageGroupsList"></div>
+  </div>
+</div>
+
+<!-- 批量管理弹窗 -->
+<div class="modal" id="batchManageModal">
+  <div class="modal-box">
+    <div class="pat-edit-top">
+      <h3 style="margin-bottom:0;">批量管理当前分组</h3>
+      <button class="cancel" id="batchManageCloseBtn" style="flex:none;padding:4px 10px;">×</button>
+    </div>
+    <div class="lib-sub">对当前分组全部字卡执行操作</div>
+    <div class="modal-actions">
+      <button class="cancel" id="batchHideAllBtn">全部隐藏</button>
+      <button class="save" id="batchShowAllBtn">全部显示</button>
+    </div>
+    <button class="danger" id="batchDeleteAllBtn">删除当前分组全部字卡</button>
+  </div>
+</div>
+
+<input type="file" id="libImportJsonFile" accept="application/json,.json" style="display:none">
+
 <script>
-  const STORAGE_CARDS_GROUPS = 'my_cards_groups_v2';
-  const STORAGE_CURRENT_GROUP = 'my_current_group_v2';
-  const STORAGE_OLD_CARDS = 'my_cards_v1';
+  const STORAGE_CARDS_GROUPS = 'my_cards_groups_v3';
+  const STORAGE_CURRENT_GROUP = 'my_current_group_v3';
+  const STORAGE_HIDDEN_CARDS = 'my_hidden_cards_v1';
+  const STORAGE_DISABLED_GROUPS = 'my_disabled_groups_v1';
+  const STORAGE_PAT_GROUPS = 'my_pat_groups_v1';
+  const STORAGE_EMOJI_GROUPS = 'my_emoji_groups_v1';
   const STORAGE_CHAT = 'my_chat_v1';
   const STORAGE_TITLE = 'my_title_v1';
   const STORAGE_DELAY = 'my_delay_range_v1';
@@ -703,8 +756,6 @@
   const STORAGE_BG = 'my_bg_v1';
   const STORAGE_ACTIVE = 'my_active_cfg_v1';
   const STORAGE_RP_CFG = 'my_rp_cfg_v2';
-  const STORAGE_PAT_GROUPS = 'my_pat_groups_v1';
-  const STORAGE_EMOJI_GROUPS = 'my_emoji_groups_v1';
   const STORAGE_EXTRA_CFG = 'my_extra_cfg_v1';
 
   const defaultCards = [
@@ -731,16 +782,31 @@
 
   let groups = JSON.parse(localStorage.getItem(STORAGE_CARDS_GROUPS) || 'null');
   if (!groups) {
-    const oldCards = JSON.parse(localStorage.getItem(STORAGE_OLD_CARDS) || 'null') || defaultCards;
-    groups = { '默认分组': oldCards };
+    const oldG = JSON.parse(localStorage.getItem('my_cards_groups_v2') || 'null');
+    if (oldG) {
+      groups = oldG;
+    } else {
+      groups = { '默认分组': defaultCards.slice() };
+    }
   }
+  let hiddenCards = JSON.parse(localStorage.getItem(STORAGE_HIDDEN_CARDS) || '{}');
+  let disabledGroups = JSON.parse(localStorage.getItem(STORAGE_DISABLED_GROUPS) || '{}');
+
   let patGroups = JSON.parse(localStorage.getItem(STORAGE_PAT_GROUPS) || 'null') || { '默认分组': defaultPat };
   let emojiGroups = JSON.parse(localStorage.getItem(STORAGE_EMOJI_GROUPS) || 'null') || { '默认分组': defaultEmoji };
 
   let currentGroup = localStorage.getItem(STORAGE_CURRENT_GROUP) || Object.keys(groups)[0];
   if (!groups[currentGroup]) currentGroup = Object.keys(groups)[0];
-  if (!patGroups[currentGroup]) patGroups[currentGroup] = defaultPat.slice();
-  if (!emojiGroups[currentGroup]) emojiGroups[currentGroup] = defaultEmoji.slice();
+
+  let currentLibTop = 'public';
+  let currentType = 'cards';
+  let currentFilterGroup = 'all';
+  let libSearchText = '';
+  let libSelectMode = false;
+  let selectedCards = new Set();
+  let addTargetGroup = currentGroup;
+  let editingCardIndex = -1;
+  let editingCardGroup = currentGroup;
 
   let chat = JSON.parse(localStorage.getItem(STORAGE_CHAT) || '[]');
   let title = localStorage.getItem(STORAGE_TITLE) || 'TA';
@@ -751,27 +817,15 @@
   let bgImg = localStorage.getItem(STORAGE_BG) || '';
 
   let activeCfg = JSON.parse(localStorage.getItem(STORAGE_ACTIVE) || 'null') || {
-    enabled: true,
-    prob: 0,
-    minDelay: 30,
-    maxDelay: 180,
-    minCount: 1,
-    maxCount: 1
+    enabled: true, prob: 0, minDelay: 30, maxDelay: 180, minCount: 1, maxCount: 1
   };
 
   let rpCfg = JSON.parse(localStorage.getItem(STORAGE_RP_CFG) || 'null') || {
-    prob: 0,
-    returnProb: 0,
-    taSendProb: 0,
-    blessMin: 1,
-    blessMax: 1
+    prob: 0, returnProb: 0, taSendProb: 0, blessMin: 1, blessMax: 1
   };
 
   let extraCfg = JSON.parse(localStorage.getItem(STORAGE_EXTRA_CFG) || 'null') || {
-    patProb: 5,
-    emojiProb: 5,
-    kaomojiProb: 0,
-    emojiMaxCount: 1
+    patProb: 5, emojiProb: 5, kaomojiProb: 0, emojiMaxCount: 1
   };
 
   chat.forEach(m => {
@@ -785,7 +839,9 @@
   const settingsPanel = document.getElementById('settingsPanel');
   const titleInput = document.getElementById('titleInput');
   const minDelayInput = document.getElementById('minDelayInput');
+  const minDelayUnit = document.getElementById('minDelayUnit');
   const maxDelayInput = document.getElementById('maxDelayInput');
+  const maxDelayUnit = document.getElementById('maxDelayUnit');
   const minCountInput = document.getElementById('minCountInput');
   const maxCountInput = document.getElementById('maxCountInput');
   const taAvatarFile = document.getElementById('taAvatarFile');
@@ -798,7 +854,9 @@
   const activeEnable = document.getElementById('activeEnable');
   const activeProb = document.getElementById('activeProb');
   const activeMinDelay = document.getElementById('activeMinDelay');
+  const activeMinDelayUnit = document.getElementById('activeMinDelayUnit');
   const activeMaxDelay = document.getElementById('activeMaxDelay');
+  const activeMaxDelayUnit = document.getElementById('activeMaxDelayUnit');
   const activeMinCount = document.getElementById('activeMinCount');
   const activeMaxCount = document.getElementById('activeMaxCount');
   const rpProb = document.getElementById('rpProb');
@@ -814,31 +872,27 @@
 
   const chatPage = document.getElementById('chatPage');
   const libraryPage = document.getElementById('libraryPage');
-  const backupPage = document.getElementById('backupPage');
+  const dataPage = document.getElementById('dataPage');
 
   const navChat = document.getElementById('navChat');
   const navLibrary = document.getElementById('navLibrary');
-  const navBackup = document.getElementById('navBackup');
+  const navData = document.getElementById('navData');
   const backToChat = document.getElementById('backToChat');
-  const backToChatFromBackup = document.getElementById('backToChatFromBackup');
-
-  const groupChips = document.getElementById('groupChips');
-  const libTextarea = document.getElementById('libTextarea');
-  const patPreviewList = document.getElementById('patPreviewList');
+  const backFromData = document.getElementById('backFromData');
 
   const patModal = document.getElementById('patModal');
   const patEditModal = document.getElementById('patEditModal');
   const patEditTextarea = document.getElementById('patEditTextarea');
 
-  let currentLibTab = 'cards';
-
   titleEl.textContent = title;
 
   function saveAll() {
     localStorage.setItem(STORAGE_CARDS_GROUPS, JSON.stringify(groups));
+    localStorage.setItem(STORAGE_HIDDEN_CARDS, JSON.stringify(hiddenCards));
+    localStorage.setItem(STORAGE_DISABLED_GROUPS, JSON.stringify(disabledGroups));
+    localStorage.setItem(STORAGE_CURRENT_GROUP, currentGroup);
     localStorage.setItem(STORAGE_PAT_GROUPS, JSON.stringify(patGroups));
     localStorage.setItem(STORAGE_EMOJI_GROUPS, JSON.stringify(emojiGroups));
-    localStorage.setItem(STORAGE_CURRENT_GROUP, currentGroup);
     localStorage.setItem(STORAGE_CHAT, JSON.stringify(chat));
     localStorage.setItem(STORAGE_TITLE, title);
     localStorage.setItem(STORAGE_DELAY, JSON.stringify(delayRange));
@@ -866,47 +920,32 @@
     chatEl.style.backgroundImage = bgImg ? `url(${bgImg})` : 'none';
   }
 
-  function parseTimeText(str) {
-    if (!str) return NaN;
-    const s = String(str).trim().toLowerCase();
-    const m = s.match(/^([0-9]+(?:\.[0-9]+)?)\s*(秒|s|分|分钟|m)?$/);
-    if (!m) return NaN;
-    const num = Number(m[1]);
-    const unit = m[2] || '秒';
-    if (unit === '分' || unit === '分钟' || unit === 'm') return num * 60;
-    return num;
+  function toSec(val, unit) {
+    const n = Number(val);
+    if (isNaN(n) || n < 0) return NaN;
+    return unit === 'min' ? n * 60 : n;
   }
 
-  function formatTimeText(sec) {
-    if (sec >= 60 && sec % 60 === 0) return (sec / 60) + '分';
-    return sec + '秒';
+  function toDisplay(sec) {
+    if (sec >= 60 && sec % 60 === 0) return { val: sec / 60, unit: 'min' };
+    return { val: sec, unit: 'sec' };
   }
 
   function formatHMS(ts) {
     const d = new Date(ts);
-    const hh = String(d.getHours()).padStart(2, '0');
-    const mm = String(d.getMinutes()).padStart(2, '0');
-    const ss = String(d.getSeconds()).padStart(2, '0');
-    return `${hh}:${mm}:${ss}`;
+    return [String(d.getHours()).padStart(2,'0'), String(d.getMinutes()).padStart(2,'0'), String(d.getSeconds()).padStart(2,'0')].join(':');
   }
 
   function formatShortTime(ts) {
     const d = new Date(ts);
     const now = Date.now();
     if (now - ts < 60000) return '刚刚';
-    const hh = String(d.getHours()).padStart(2, '0');
-    const mm = String(d.getMinutes()).padStart(2, '0');
-    return `${hh}:${mm}`;
+    return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
   }
 
   function envelopeSVG(openedOrReturned) {
     const color = openedOrReturned ? '#8f8a85' : '#f3d4cc';
-    return `
-      <svg viewBox="0 0 48 48" fill="none">
-        <rect x="8" y="12" width="32" height="24" rx="3" stroke="${color}" stroke-width="3"/>
-        <path d="M10 15l14 11 14-11" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="24" cy="27" r="2.5" fill="${color}"/>
-      </svg>`;
+    return `<svg viewBox="0 0 48 48" fill="none"><rect x="8" y="12" width="32" height="24" rx="3" stroke="${color}" stroke-width="3"/><path d="M10 15l14 11 14-11" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="27" r="2.5" fill="${color}"/></svg>`;
   }
 
   function redPacketStatusText(m) {
@@ -923,13 +962,11 @@
 
   function patDisplayText(m) {
     const action = m.text || '';
-    if (m.from === 'ta') {
-      return `${title} 拍了拍你 ${action}`;
-    }
+    if (m.from === 'ta') return `${title} 拍了拍你 ${action}`;
     return `我拍了拍 ${title} ${action}`;
   }
 
-  function render() {
+  function renderChat() {
     chatEl.innerHTML = '';
     chat.forEach(m => {
       if (m.type === 'pat') {
@@ -958,9 +995,7 @@
         avatar.textContent = m.from === 'me' ? '我' : title.slice(0, 1);
       }
 
-      if (m.from === 'ta') {
-        avatar.onclick = () => openPatModal();
-      }
+      if (m.from === 'ta') avatar.onclick = () => openPatModal();
 
       const timeEl = document.createElement('div');
       timeEl.className = 'avatar-time';
@@ -1002,7 +1037,7 @@
             m.opened = true;
             m.openedAt = Date.now();
             saveAll();
-            render();
+            renderChat();
             document.getElementById('rpOpenAmount').textContent = '¥' + Number(m.amount).toFixed(2);
             document.getElementById('rpOpenBless').textContent = m.bless || '恭喜发财';
             document.getElementById('rpOpenModal').classList.add('show');
@@ -1019,7 +1054,7 @@
             m.status = 'returned';
             m.returnedAt = Date.now();
             saveAll();
-            render();
+            renderChat();
           };
           body.appendChild(returnBtn);
         }
@@ -1055,7 +1090,7 @@
     if (item.from === 'me') item.read = false;
     chat.push(item);
     saveAll();
-    render();
+    renderChat();
   }
 
   function markMyMessagesRead() {
@@ -1068,38 +1103,38 @@
     });
     if (changed) {
       saveAll();
-      render();
+      renderChat();
     }
   }
 
-  function getAllCards() {
-    return Object.values(groups).flat().filter(Boolean);
+  // 抽卡统一忽略隐藏字卡和停用分组
+  function isCardHidden(group, idx) {
+    return !!(hiddenCards[group] && hiddenCards[group].includes(idx));
   }
 
-  function getAllPatCards() {
-    return Object.values(patGroups).flat().filter(Boolean);
+  function getAllCards(includeHidden = false) {
+    const result = [];
+    Object.keys(groups).forEach(g => {
+      if (disabledGroups[g]) return;
+      (groups[g] || []).forEach((text, idx) => {
+        if (!includeHidden && isCardHidden(g, idx)) return;
+        result.push(text);
+      });
+    });
+    return result;
   }
 
-  function getAllEmojiCards() {
-    return Object.values(emojiGroups).flat().filter(Boolean);
-  }
+  function getAllPatCards() { return Object.values(patGroups).flat().filter(Boolean); }
+  function getAllEmojiCards() { return Object.values(emojiGroups).flat().filter(Boolean); }
 
   function randomFrom(list, fallback) {
     if (!list.length) return fallback;
     return list[Math.floor(Math.random() * list.length)];
   }
 
-  function randomCard() {
-    return randomFrom(getAllCards(), '（字卡库是空的）');
-  }
-
-  function randomPat() {
-    return randomFrom(getAllPatCards(), '拍了拍你');
-  }
-
-  function randomEmoji() {
-    return randomFrom(getAllEmojiCards(), '😊');
-  }
+  function randomCard() { return randomFrom(getAllCards(), '（字卡库是空的）'); }
+  function randomPat() { return randomFrom(getAllPatCards(), '拍了拍你'); }
+  function randomEmoji() { return randomFrom(getAllEmojiCards(), '😊'); }
 
   function randInt(min, max) {
     min = Math.floor(min);
@@ -1108,9 +1143,7 @@
     return Math.floor(Math.random() * (max - min + 1)) + min;
   }
 
-  function chance(prob) {
-    return Math.random() * 100 < Number(prob || 0);
-  }
+  function chance(prob) { return Math.random() * 100 < Number(prob || 0); }
 
   function openPatModal() {
     const list = getAllPatCards();
@@ -1134,9 +1167,7 @@
     patModal.classList.add('show');
   }
 
-  function taPatMe() {
-    pushMsg({ from: 'ta', type: 'pat', text: randomPat() });
-  }
+  function taPatMe() { pushMsg({ from: 'ta', type: 'pat', text: randomPat() }); }
 
   function settleMyRedPackets() {
     let changed = false;
@@ -1156,7 +1187,7 @@
     });
     if (changed) {
       saveAll();
-      render();
+      renderChat();
     }
   }
 
@@ -1173,19 +1204,13 @@
 
   function sendTaReply() {
     markMyMessagesRead();
-
-    if (chance(extraCfg.patProb)) {
-      taPatMe();
-    }
-
+    if (chance(extraCfg.patProb)) taPatMe();
     const maxEmoji = Math.max(1, Number(extraCfg.emojiMaxCount || 1));
     const addEmoji = chance(extraCfg.emojiProb) ? randInt(1, maxEmoji) : 0;
     const addKaomoji = chance(extraCfg.kaomojiProb) ? randInt(1, maxEmoji) : 0;
-
     let text = randomCard();
     for (let i = 0; i < addEmoji; i++) text += ' ' + randomEmoji();
     for (let i = 0; i < addKaomoji; i++) text += ' ' + randomEmoji();
-
     pushMsg({ from: 'ta', type: 'text', text });
   }
 
@@ -1207,7 +1232,6 @@
         if (sent < count) setTimeout(tick, Math.max(300, Math.random() * 900));
       };
       tick();
-
       setTimeout(settleMyRedPackets, 1200);
     }, baseSec * 1000);
   }
@@ -1223,26 +1247,18 @@
 
     activeTimer = setTimeout(() => {
       if (!activeCfg.enabled) return;
-
       if (chance(activeCfg.prob)) {
-        const count = randInt(
-          Math.max(1, activeCfg.minCount),
-          Math.max(1, activeCfg.maxCount)
-        );
+        const count = randInt(Math.max(1, activeCfg.minCount), Math.max(1, activeCfg.maxCount));
         let sent = 0;
         const tick = () => {
           if (sent >= count) return;
-          if (chance(rpCfg.taSendProb)) {
-            taSendRedPacket();
-          } else {
-            sendTaReply();
-          }
+          if (chance(rpCfg.taSendProb)) taSendRedPacket();
+          else sendTaReply();
           sent++;
           if (sent < count) setTimeout(tick, Math.max(300, Math.random() * 900));
         };
         tick();
       }
-
       scheduleActive();
     }, wait);
   }
@@ -1261,187 +1277,568 @@
   taAvatarFile.addEventListener('change', e => {
     const file = e.target.files[0];
     if (!file) return;
-    readImage(file, d => {
-      taAvatar = d;
-      setPreview(taAvatarPreview, taAvatar, title.slice(0, 1) || 'TA');
-    });
+    readImage(file, d => { taAvatar = d; setPreview(taAvatarPreview, taAvatar, title.slice(0, 1) || 'TA'); });
   });
-
   meAvatarFile.addEventListener('change', e => {
     const file = e.target.files[0];
     if (!file) return;
-    readImage(file, d => {
-      meAvatar = d;
-      setPreview(meAvatarPreview, meAvatar, '我');
-    });
+    readImage(file, d => { meAvatar = d; setPreview(meAvatarPreview, meAvatar, '我'); });
   });
-
   bgFile.addEventListener('change', e => {
     const file = e.target.files[0];
     if (!file) return;
-    readImage(file, d => {
-      bgImg = d;
-      setPreview(bgPreview, bgImg, '背景');
-    });
+    readImage(file, d => { bgImg = d; setPreview(bgPreview, bgImg, '背景'); });
   });
 
-  function renderGroupChips() {
-    groupChips.innerHTML = '';
-    Object.keys(groups).forEach(name => {
-      const chip = document.createElement('button');
-      chip.className = 'group-chip' + (name === currentGroup ? ' active' : '');
-      chip.innerHTML = `<span class="dot"></span><span>${name} ${ (groups[name] || []).length }</span>`;
-      chip.onclick = () => {
-        currentGroup = name;
-        if (!patGroups[currentGroup]) patGroups[currentGroup] = defaultPat.slice();
-        if (!emojiGroups[currentGroup]) emojiGroups[currentGroup] = defaultEmoji.slice();
-        renderGroupChips();
-        loadLibTextarea();
-        refreshPatPreview();
-        localStorage.setItem(STORAGE_CURRENT_GROUP, currentGroup);
-      };
-      groupChips.appendChild(chip);
+  // ========= 字卡库新版渲染 =========
+  function getCurrentPool() {
+    if (currentLibTop === 'pat') return patGroups;
+    if (currentLibTop === 'emoji') return emojiGroups;
+    return groups;
+  }
+
+  function getCurrentData() {
+    if (currentLibTop === 'pat') return patGroups;
+    if (currentLibTop === 'emoji') return emojiGroups;
+    return groups;
+  }
+
+  function renderLibTypeRow() {
+    const row = document.getElementById('libTypeRow');
+    row.innerHTML = '';
+    if (currentLibTop === 'public') {
+      const total = Object.values(groups).reduce((a, b) => a + b.length, 0);
+      const t1 = document.createElement('button');
+      t1.className = 'lib-pill' + (currentType === 'cards' ? ' active' : '');
+      t1.textContent = `主字卡 ${total}`;
+      t1.onclick = () => { currentType = 'cards'; renderLibrary(); };
+      row.appendChild(t1);
+    }
+  }
+
+  function renderLibGroupRow() {
+    const row = document.getElementById('libGroupRow');
+    row.innerHTML = '';
+    if (currentLibTop !== 'public') return;
+
+    const total = Object.values(groups).reduce((a, b) => a + b.length, 0);
+    const allBtn = document.createElement('button');
+    allBtn.className = 'lib-pill' + (currentFilterGroup === 'all' ? ' active' : '');
+    allBtn.textContent = `全部 ${total}`;
+    allBtn.onclick = () => { currentFilterGroup = 'all'; renderLibrary(); };
+    row.appendChild(allBtn);
+
+    Object.keys(groups).forEach(g => {
+      const btn = document.createElement('button');
+      const disabled = !!disabledGroups[g];
+      btn.className = 'lib-pill' + (currentFilterGroup === g ? ' active' : '');
+      btn.textContent = `${g} ${groups[g].length}${disabled ? ' (停用)' : ''}`;
+      btn.onclick = () => { currentFilterGroup = g; renderLibrary(); };
+      row.appendChild(btn);
     });
   }
 
-  function loadLibTextarea() {
-    if (currentLibTab === 'cards') {
-      libTextarea.value = (groups[currentGroup] || []).join('\n');
-    } else if (currentLibTab === 'pat') {
-      libTextarea.value = (patGroups[currentGroup] || []).join('\n');
-    } else {
-      libTextarea.value = (emojiGroups[currentGroup] || []).join('\n');
-    }
-  }
+  function renderLibrary() {
+    document.querySelectorAll('.lib-top-tab').forEach(b => {
+      b.classList.toggle('active', b.dataset.top === currentLibTop);
+    });
 
-  function refreshPatPreview() {
-    patPreviewList.innerHTML = '';
-    const list = getAllPatCards();
-    if (!list.length) {
-      patPreviewList.innerHTML = '<div class="lib-sub">暂无拍一拍字卡</div>';
-      return;
-    }
-    list.forEach(text => {
-      const item = document.createElement('div');
-      item.className = 'pat-list-item';
-      item.textContent = text;
-      patPreviewList.appendChild(item);
+    renderLibTypeRow();
+    renderLibGroupRow();
+
+    const searchVal = document.getElementById('libSearchInput').value || '';
+    libSearchText = searchVal.trim().toLowerCase();
+
+    const container = document.getElementById('libListContainer');
+    container.innerHTML = '';
+
+    const dataMap = getCurrentData();
+    let totalCount = 0;
+    Object.values(dataMap).forEach(arr => totalCount += arr.length);
+    document.getElementById('libCountText').textContent = `共 ${totalCount} 张`;
+
+    const groupNames = currentLibTop === 'public'
+      ? (currentFilterGroup === 'all' ? Object.keys(groups) : [currentFilterGroup])
+      : Object.keys(dataMap);
+
+    groupNames.forEach(groupName => {
+      if (!groupName) return;
+      const arr = dataMap[groupName] || [];
+      const indexed = arr.map((text, idx) => ({ text, idx }));
+      const filtered = indexed.filter(item => !libSearchText || item.text.toLowerCase().includes(libSearchText));
+
+      if (currentLibTop === 'public') {
+        const header = document.createElement('div');
+        header.className = 'lib-group-header';
+
+        const isDisabled = !!disabledGroups[groupName];
+        header.innerHTML = `
+          <div class="left">
+            <span class="lib-group-name">${groupName}${isDisabled ? ' (停用)' : ''}</span>
+            <span class="lib-group-count">${filtered.length} 张</span>
+          </div>
+          <div class="actions">
+            <button class="group-action-btn" data-act="add">＋ 添加</button>
+            <button class="group-action-btn eye-group ${isDisabled ? 'hidden-eye' : ''}" data-act="eye">${isDisabled ? '🚫' : '👁'}</button>
+            <button class="group-action-btn danger" data-act="del">🗑</button>
+          </div>
+        `;
+        header.querySelector('[data-act="add"]').onclick = () => openAddCardsModal(groupName);
+        header.querySelector('[data-act="eye"]').onclick = () => {
+          disabledGroups[groupName] = !disabledGroups[groupName];
+          saveAll();
+          renderLibrary();
+        };
+        header.querySelector('[data-act="del"]').onclick = () => {
+          if (!confirm(`确定删除分组「${groupName}」及里面所有字卡吗？`)) return;
+          delete groups[groupName];
+          delete hiddenCards[groupName];
+          delete disabledGroups[groupName];
+          if (!Object.keys(groups).length) groups['默认分组'] = [];
+          if (!groups[currentGroup]) currentGroup = Object.keys(groups)[0];
+          saveAll();
+          renderLibrary();
+        };
+        container.appendChild(header);
+      }
+
+      if (!filtered.length) {
+        const empty = document.createElement('div');
+        empty.className = 'lib-card';
+        empty.textContent = '这一组暂无字卡，点「＋ 添加」新建';
+        empty.style.textAlign = 'center';
+        empty.style.color = '#999';
+        container.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(({ text, idx }) => {
+        const hidden = currentLibTop === 'public' && isCardHidden(groupName, idx);
+        const item = document.createElement('div');
+        item.className = 'card-list-item';
+
+        const left = document.createElement('div');
+        left.className = 'card-text' + (hidden ? ' hidden-card' : '');
+        left.textContent = text;
+
+        const icons = document.createElement('div');
+        icons.className = 'card-icons';
+
+        if (libSelectMode) {
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = selectedCards.has(groupName + '::' + idx);
+          checkbox.onchange = () => {
+            const key = groupName + '::' + idx;
+            if (checkbox.checked) selectedCards.add(key);
+            else selectedCards.delete(key);
+          };
+          item.onclick = (e) => {
+            if (e.target === checkbox) return;
+            checkbox.checked = !checkbox.checked;
+            checkbox.onchange();
+          };
+          icons.appendChild(checkbox);
+        } else {
+          const eyeBtn = document.createElement('button');
+          eyeBtn.className = 'icon-action' + (hidden ? ' hidden-eye' : '');
+          eyeBtn.innerHTML = hidden ? '🚫' : '👁';
+          eyeBtn.title = '隐藏/显示';
+          eyeBtn.onclick = () => {
+            if (currentLibTop !== 'public') return;
+            if (!hiddenCards[groupName]) hiddenCards[groupName] = [];
+            if (hiddenCards[groupName].includes(idx)) {
+              hiddenCards[groupName] = hiddenCards[groupName].filter(i => i !== idx);
+            } else {
+              hiddenCards[groupName].push(idx);
+            }
+            saveAll();
+            renderLibrary();
+          };
+
+          const editBtn = document.createElement('button');
+          editBtn.className = 'icon-action';
+          editBtn.innerHTML = '✎';
+          editBtn.title = '编辑';
+          editBtn.onclick = () => {
+            editingCardGroup = groupName;
+            editingCardIndex = idx;
+            document.getElementById('editCardTextarea').value = text;
+            document.getElementById('editCardModal').classList.add('show');
+          };
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'icon-action danger';
+          delBtn.innerHTML = '🗑';
+          delBtn.title = '删除';
+          delBtn.onclick = () => {
+            if (!confirm('确定删除这张字卡吗？')) return;
+            arr.splice(idx, 1);
+            if (hiddenCards[groupName]) {
+              hiddenCards[groupName] = hiddenCards[groupName].filter(i => i !== idx).map(i => i > idx ? i - 1 : i);
+            }
+            saveAll();
+            renderLibrary();
+          };
+
+          icons.appendChild(eyeBtn);
+          icons.appendChild(editBtn);
+          icons.appendChild(delBtn);
+        }
+
+        item.appendChild(left);
+        item.appendChild(icons);
+        container.appendChild(item);
+      });
     });
   }
 
-  function saveLibCurrent() {
-    const lines = libTextarea.value.split('\n').map(s => s.trim()).filter(Boolean);
-    if (currentLibTab === 'cards') {
-      if (!lines.length) return alert('主字卡不能为空');
-      groups[currentGroup] = lines;
-    } else if (currentLibTab === 'pat') {
-      patGroups[currentGroup] = lines.length ? lines : defaultPat.slice();
-    } else {
-      emojiGroups[currentGroup] = lines.length ? lines : defaultEmoji.slice();
-    }
-    saveAll();
-    renderGroupChips();
-    refreshPatPreview();
-    alert('已保存当前分组');
-  }
-
-  document.querySelectorAll('.lib-tab').forEach(btn => {
+  document.querySelectorAll('.lib-top-tab').forEach(btn => {
     btn.onclick = () => {
-      document.querySelectorAll('.lib-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentLibTab = btn.dataset.tab;
-      loadLibTextarea();
+      currentLibTop = btn.dataset.top;
+      renderLibrary();
     };
   });
 
-  document.getElementById('saveLibBtn').onclick = saveLibCurrent;
+  document.getElementById('libSearchInput').addEventListener('input', renderLibrary);
 
-  document.getElementById('addGroupBtn').onclick = () => {
-    const name = prompt('新分组名称：');
-    if (!name) return;
-    const trimmed = name.trim();
-    if (!trimmed) return;
-    if (groups[trimmed]) return alert('分组已存在');
-    groups[trimmed] = [];
-    patGroups[trimmed] = defaultPat.slice();
-    emojiGroups[trimmed] = defaultEmoji.slice();
-    currentGroup = trimmed;
-    renderGroupChips();
-    loadLibTextarea();
-    refreshPatPreview();
-    saveAll();
+  document.getElementById('libAddCircleBtn').onclick = () => {
+    const target = currentLibTop === 'public' && currentFilterGroup !== 'all'
+      ? currentFilterGroup
+      : currentGroup || Object.keys(groups)[0];
+    openAddCardsModal(target);
   };
 
-  document.getElementById('renameGroupBtn').onclick = () => {
-    const oldName = currentGroup;
-    const name = prompt('修改分组名称：', oldName);
-    if (!name) return;
-    const trimmed = name.trim();
-    if (!trimmed || trimmed === oldName) return;
-    if (groups[trimmed]) return alert('分组已存在');
-
-    groups[trimmed] = groups[oldName];
-    delete groups[oldName];
-
-    patGroups[trimmed] = patGroups[oldName] || defaultPat.slice();
-    delete patGroups[oldName];
-
-    emojiGroups[trimmed] = emojiGroups[oldName] || defaultEmoji.slice();
-    delete emojiGroups[oldName];
-
-    currentGroup = trimmed;
-    renderGroupChips();
-    saveAll();
+  document.getElementById('libSelectModeBtn').onclick = () => {
+    libSelectMode = !libSelectMode;
+    selectedCards.clear();
+    document.getElementById('libSelectModeBtn').textContent = libSelectMode ? '取消选择' : '选择';
+    renderLibrary();
   };
 
-  document.getElementById('delGroupBtn').onclick = () => {
-    if (Object.keys(groups).length <= 1) return alert('至少保留一个分组');
-    if (!confirm(`确定删除分组「${currentGroup}」吗？`)) return;
-    delete groups[currentGroup];
-    delete patGroups[currentGroup];
-    delete emojiGroups[currentGroup];
-    currentGroup = Object.keys(groups)[0];
-    renderGroupChips();
-    loadLibTextarea();
-    refreshPatPreview();
-    saveAll();
+  // 添加字卡弹窗
+  let pendingAddType = 'public';
+  function openAddCardsModal(groupName) {
+    addTargetGroup = groupName || currentGroup || Object.keys(groups)[0];
+    pendingAddType = currentLibTop;
+    document.getElementById('addCardsTitle').textContent =
+      pendingAddType === 'pat' ? `往「${addTargetGroup}」加拍一拍字卡` :
+      pendingAddType === 'emoji' ? `往「${addTargetGroup}」加 emoji / 颜文字` :
+      `往「${addTargetGroup}」加字卡`;
+
+    const row = document.getElementById('addCardsGroupRow');
+    row.innerHTML = '';
+    const dataMap = getCurrentData();
+    Object.keys(dataMap).forEach(g => {
+      const btn = document.createElement('button');
+      btn.className = 'lib-pill' + (g === addTargetGroup ? ' active' : '');
+      btn.textContent = `${g} ${(dataMap[g] || []).length}`;
+      btn.onclick = () => {
+        addTargetGroup = g;
+        openAddCardsModal(g);
+      };
+      row.appendChild(btn);
+    });
+
+    document.getElementById('addCardsTextarea').value = '';
+    document.getElementById('addCardsModal').classList.add('show');
+  }
+
+  document.getElementById('addCardsCloseBtn').onclick = () => document.getElementById('addCardsModal').classList.remove('show');
+  document.getElementById('addCardsCancelBtn').onclick = () => document.getElementById('addCardsModal').classList.remove('show');
+  document.getElementById('addCardsManageGroupBtn').onclick = () => {
+    document.getElementById('addCardsModal').classList.remove('show');
+    openManageGroupsModal();
   };
 
+  document.getElementById('addCardsConfirmBtn').onclick = () => {
+    const lines = document.getElementById('addCardsTextarea').value.split('\n').map(s => s.trim()).filter(Boolean);
+    if (!lines.length) return alert('请输入字卡内容');
+
+    const dataMap = getCurrentData();
+    if (!dataMap[addTargetGroup]) dataMap[addTargetGroup] = [];
+
+    let added = 0;
+    lines.forEach(line => {
+      if (!dataMap[addTargetGroup].includes(line)) {
+        dataMap[addTargetGroup].push(line);
+        added++;
+      }
+    });
+
+    if (pendingAddType === 'public' && !groups[addTargetGroup]) groups[addTargetGroup] = [];
+    if (pendingAddType === 'pat') patGroups[addTargetGroup] = dataMap[addTargetGroup];
+    if (pendingAddType === 'emoji') emojiGroups[addTargetGroup] = dataMap[addTargetGroup];
+
+    saveAll();
+    renderLibrary();
+    document.getElementById('addCardsModal').classList.remove('show');
+    alert(`已添加 ${added} 张（重复自动跳过）`);
+  };
+
+  // 编辑单条字卡
+  document.getElementById('editCardCancelBtn').onclick = () => document.getElementById('editCardModal').classList.remove('show');
+  document.getElementById('editCardSaveBtn').onclick = () => {
+    const val = document.getElementById('editCardTextarea').value.trim();
+    if (!val) return alert('字卡不能为空');
+    const dataMap = getCurrentData();
+    dataMap[editingCardGroup][editingCardIndex] = val;
+    saveAll();
+    renderLibrary();
+    document.getElementById('editCardModal').classList.remove('show');
+  };
+
+  // 字卡库操作菜单
+  document.getElementById('libMoreBtn').onclick = () => {
+    document.getElementById('libOpsModal').classList.add('show');
+  };
+  document.getElementById('libOpsCloseBtn').onclick = () => {
+    document.getElementById('libOpsModal').classList.remove('show');
+  };
+
+  // 导入导出字卡
+  document.getElementById('libExportCurrentBtn').onclick = () => {
+    const target = currentFilterGroup !== 'all' ? currentFilterGroup : currentGroup;
+    const dataMap = getCurrentData();
+    const out = { type: currentLibTop, group: target, cards: dataMap[target] || [] };
+    downloadJson(out, `cards-${target}.json`);
+    document.getElementById('libOpsModal').classList.remove('show');
+  };
+
+  document.getElementById('libExportAllBtn').onclick = () => {
+    const out = {
+      type: currentLibTop,
+      groups: getCurrentData()
+    };
+    downloadJson(out, `cards-all-${currentLibTop}.json`);
+    document.getElementById('libOpsModal').classList.remove('show');
+  };
+
+  function downloadJson(obj, filename) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  document.getElementById('libImportJsonBtn').onclick = () => {
+    document.getElementById('libImportJsonFile').click();
+  };
+
+  document.getElementById('libImportJsonFile').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        const dataMap = getCurrentData();
+        if (data.groups && typeof data.groups === 'object') {
+          Object.keys(data.groups).forEach(g => {
+            if (!dataMap[g]) dataMap[g] = [];
+            data.groups[g].forEach(text => {
+              if (typeof text === 'string' && !dataMap[g].includes(text)) dataMap[g].push(text);
+            });
+          });
+        } else if (Array.isArray(data.cards) && data.group) {
+          if (!dataMap[data.group]) dataMap[data.group] = [];
+          data.cards.forEach(text => {
+            if (typeof text === 'string' && !dataMap[data.group].includes(text)) dataMap[data.group].push(text);
+          });
+        } else if (Array.isArray(data)) {
+          const g = currentGroup || Object.keys(groups)[0];
+          if (!dataMap[g]) dataMap[g] = [];
+          data.forEach(text => {
+            if (typeof text === 'string' && !dataMap[g].includes(text)) dataMap[g].push(text);
+          });
+        } else {
+          alert('无法识别字卡文件格式');
+          return;
+        }
+        saveAll();
+        renderLibrary();
+        document.getElementById('libOpsModal').classList.remove('show');
+        alert('导入完成');
+      } catch (err) {
+        alert('JSON 解析失败');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  document.getElementById('libBatchAddBtn').onclick = () => {
+    document.getElementById('libOpsModal').classList.remove('show');
+    openAddCardsModal(currentFilterGroup !== 'all' ? currentFilterGroup : currentGroup);
+  };
+
+  document.getElementById('libManageGroupsBtn').onclick = () => {
+    document.getElementById('libOpsModal').classList.remove('show');
+    openManageGroupsModal();
+  };
+
+  document.getElementById('libBatchManageBtn').onclick = () => {
+    document.getElementById('libOpsModal').classList.remove('show');
+    document.getElementById('batchManageModal').classList.add('show');
+  };
+
+  document.getElementById('libClearAllBtn').onclick = () => {
+    if (!confirm('确定清空当前类型全部字卡吗？')) return;
+    if (currentLibTop === 'public') {
+      groups = { '默认分组': [] };
+      hiddenCards = {};
+      disabledGroups = {};
+      currentGroup = '默认分组';
+    } else if (currentLibTop === 'pat') {
+      patGroups = { '默认分组': [] };
+    } else {
+      emojiGroups = { '默认分组': [] };
+    }
+    saveAll();
+    renderLibrary();
+    document.getElementById('libOpsModal').classList.remove('show');
+  };
+
+  // 管理分组
+  function openManageGroupsModal() {
+    const listEl = document.getElementById('manageGroupsList');
+    listEl.innerHTML = '';
+    const dataMap = getCurrentData();
+
+    Object.keys(dataMap).forEach(g => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;';
+      row.innerHTML = `
+        <div>
+          <div style="font-weight:600;">${g}${disabledGroups[g] ? ' (停用)' : ''}</div>
+          <div style="font-size:12px;color:#888;">${(dataMap[g] || []).length} 张</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="mini-btn" data-act="rename">改名</button>
+          <button class="mini-btn" data-act="toggle">${disabledGroups[g] ? '启用' : '停用'}</button>
+          <button class="mini-btn danger-mini" data-act="del">删除</button>
+        </div>
+      `;
+      row.querySelector('[data-act="rename"]').onclick = () => {
+        const newName = prompt('新分组名称：', g);
+        if (!newName) return;
+        const trimmed = newName.trim();
+        if (!trimmed || trimmed === g) return;
+        if (dataMap[trimmed]) return alert('分组已存在');
+
+        dataMap[trimmed] = dataMap[g];
+        delete dataMap[g];
+
+        if (currentLibTop === 'public') {
+          if (hiddenCards[g]) { hiddenCards[trimmed] = hiddenCards[g]; delete hiddenCards[g]; }
+          if (disabledGroups[g]) { disabledGroups[trimmed] = disabledGroups[g]; delete disabledGroups[g]; }
+          if (currentGroup === g) currentGroup = trimmed;
+        }
+        saveAll();
+        openManageGroupsModal();
+        renderLibrary();
+      };
+      row.querySelector('[data-act="toggle"]').onclick = () => {
+        if (currentLibTop !== 'public') return alert('拍一拍/emoji 分组暂不支持停用');
+        disabledGroups[g] = !disabledGroups[g];
+        saveAll();
+        openManageGroupsModal();
+        renderLibrary();
+      };
+      row.querySelector('[data-act="del"]').onclick = () => {
+        if (Object.keys(dataMap).length <= 1) return alert('至少保留一个分组');
+        if (!confirm(`确定删除分组「${g}」及组内全部字卡吗？`)) return;
+        delete dataMap[g];
+        if (currentLibTop === 'public') {
+          delete hiddenCards[g];
+          delete disabledGroups[g];
+          if (currentGroup === g) currentGroup = Object.keys(dataMap)[0];
+        }
+        saveAll();
+        openManageGroupsModal();
+        renderLibrary();
+      };
+      listEl.appendChild(row);
+    });
+
+    document.getElementById('manageGroupsModal').classList.add('show');
+  }
+
+  document.getElementById('manageGroupsCloseBtn').onclick = () => {
+    document.getElementById('manageGroupsModal').classList.remove('show');
+  };
+
+  // 批量管理
+  document.getElementById('batchManageCloseBtn').onclick = () => {
+    document.getElementById('batchManageModal').classList.remove('show');
+  };
+
+  function batchSetHidden(hide) {
+    const targetGroup = currentFilterGroup !== 'all' ? currentFilterGroup : currentGroup;
+    if (currentLibTop !== 'public' || !groups[targetGroup]) return;
+    const len = groups[targetGroup].length;
+    hiddenCards[targetGroup] = hide ? Array.from({ length: len }, (_, i) => i) : [];
+    saveAll();
+    renderLibrary();
+    document.getElementById('batchManageModal').classList.remove('show');
+    alert(hide ? '当前分组已全部隐藏' : '当前分组已全部显示');
+  }
+
+  document.getElementById('batchHideAllBtn').onclick = () => batchSetHidden(true);
+  document.getElementById('batchShowAllBtn').onclick = () => batchSetHidden(false);
+  document.getElementById('batchDeleteAllBtn').onclick = () => {
+    const targetGroup = currentFilterGroup !== 'all' ? currentFilterGroup : currentGroup;
+    if (currentLibTop !== 'public' || !groups[targetGroup]) return;
+    if (!confirm(`确定清空分组「${targetGroup}」里的全部字卡吗？`)) return;
+    groups[targetGroup] = [];
+    hiddenCards[targetGroup] = [];
+    saveAll();
+    renderLibrary();
+    document.getElementById('batchManageModal').classList.remove('show');
+  };
+
+  // 页面切换
   function showPage(page) {
     chatPage.classList.toggle('active', page === 'chat');
     libraryPage.classList.toggle('active', page === 'library');
-    backupPage.classList.toggle('active', page === 'backup');
+    dataPage.classList.toggle('active', page === 'data');
+
     navChat.classList.toggle('active', page === 'chat');
     navLibrary.classList.toggle('active', page === 'library');
-    navBackup.classList.toggle('active', page === 'backup');
+    navData.classList.toggle('active', page === 'data');
 
-    if (page === 'library') {
-      renderGroupChips();
-      loadLibTextarea();
-      refreshPatPreview();
-    }
-    if (page === 'backup') {
-      updateStorageStats();
-    }
+    if (page === 'library') renderLibrary();
+    if (page === 'data') updateStorageStats();
   }
 
   navChat.onclick = () => showPage('chat');
   navLibrary.onclick = () => showPage('library');
-  navBackup.onclick = () => showPage('backup');
+  navData.onclick = () => showPage('data');
   backToChat.onclick = () => showPage('chat');
-  backToChatFromBackup.onclick = () => showPage('chat');
+  backFromData.onclick = () => showPage('chat');
 
+  // 设置面板
   document.getElementById('menuBtn').onclick = () => {
     titleInput.value = title;
-    minDelayInput.value = formatTimeText(delayRange.min);
-    maxDelayInput.value = formatTimeText(delayRange.max);
+    const dMin = toDisplay(delayRange.min);
+    const dMax = toDisplay(delayRange.max);
+    minDelayInput.value = dMin.val;
+    minDelayUnit.value = dMin.unit;
+    maxDelayInput.value = dMax.val;
+    maxDelayUnit.value = dMax.unit;
     minCountInput.value = countRange.min;
     maxCountInput.value = countRange.max;
 
     activeEnable.value = activeCfg.enabled ? '1' : '0';
     activeProb.value = activeCfg.prob;
-    activeMinDelay.value = formatTimeText(activeCfg.minDelay);
-    activeMaxDelay.value = formatTimeText(activeCfg.maxDelay);
+    const aMin = toDisplay(activeCfg.minDelay);
+    const aMax = toDisplay(activeCfg.maxDelay);
+    activeMinDelay.value = aMin.val;
+    activeMinDelayUnit.value = aMin.unit;
+    activeMaxDelay.value = aMax.val;
+    activeMaxDelayUnit.value = aMax.unit;
     activeMinCount.value = activeCfg.minCount;
     activeMaxCount.value = activeCfg.maxCount;
 
@@ -1459,7 +1856,6 @@
     setPreview(taAvatarPreview, taAvatar, title.slice(0, 1) || 'TA');
     setPreview(meAvatarPreview, meAvatar, '我');
     setPreview(bgPreview, bgImg, '背景');
-
     settingsPanel.classList.add('show');
   };
 
@@ -1467,34 +1863,29 @@
 
   document.getElementById('saveSettings').onclick = () => {
     const newTitle = titleInput.value.trim() || 'TA';
-    const newMinDelay = parseTimeText(minDelayInput.value);
-    const newMaxDelay = parseTimeText(maxDelayInput.value);
+    const newMinDelay = toSec(minDelayInput.value, minDelayUnit.value);
+    const newMaxDelay = toSec(maxDelayInput.value, maxDelayUnit.value);
     const newMinCount = Number(minCountInput.value);
     const newMaxCount = Number(maxCountInput.value);
-
-    const aMinDelay = parseTimeText(activeMinDelay.value);
-    const aMaxDelay = parseTimeText(activeMaxDelay.value);
+    const aMinDelay = toSec(activeMinDelay.value, activeMinDelayUnit.value);
+    const aMaxDelay = toSec(activeMaxDelay.value, activeMaxDelayUnit.value);
     const aMinCount = Number(activeMinCount.value);
     const aMaxCount = Number(activeMaxCount.value);
 
-    if (isNaN(newMinDelay) || isNaN(newMaxDelay)) return alert('回复时间格式不对，请写如 1秒 / 2分');
-    if (isNaN(aMinDelay) || isNaN(aMaxDelay)) return alert('主动消息时间格式不对，请写如 10秒 / 5分');
+    if (isNaN(newMinDelay) || isNaN(newMaxDelay)) return alert('回复时间请填数字');
+    if (isNaN(aMinDelay) || isNaN(aMaxDelay)) return alert('主动消息时间请填数字');
     if (isNaN(newMinCount) || isNaN(newMaxCount) || newMinCount < 1 || newMaxCount < 1) return alert('回复条数至少 1 条');
     if (isNaN(aMinCount) || isNaN(aMaxCount) || aMinCount < 1 || aMaxCount < 1) return alert('主动消息条数至少 1 条');
 
     title = newTitle;
     delayRange = { min: newMinDelay, max: newMaxDelay };
     countRange = { min: newMinCount, max: newMaxCount };
-
     activeCfg = {
       enabled: activeEnable.value === '1',
       prob: Number(activeProb.value) || 0,
-      minDelay: aMinDelay,
-      maxDelay: aMaxDelay,
-      minCount: aMinCount,
-      maxCount: aMaxCount
+      minDelay: aMinDelay, maxDelay: aMaxDelay,
+      minCount: aMinCount, maxCount: aMaxCount
     };
-
     rpCfg = {
       prob: Number(rpProb.value) || 0,
       returnProb: Number(rpReturnProb.value) || 0,
@@ -1502,7 +1893,6 @@
       blessMin: Math.max(1, Number(rpBlessMin.value) || 1),
       blessMax: Math.max(1, Number(rpBlessMax.value) || 1)
     };
-
     extraCfg = {
       patProb: Number(patProb.value) || 0,
       emojiProb: Number(emojiProb.value) || 0,
@@ -1512,7 +1902,7 @@
 
     saveAll();
     titleEl.textContent = title;
-    render();
+    renderChat();
     scheduleActive();
     settingsPanel.classList.remove('show');
     alert('设置已保存');
@@ -1522,7 +1912,7 @@
     if (confirm('确定清空聊天记录吗？')) {
       chat = [];
       saveAll();
-      render();
+      renderChat();
       settingsPanel.classList.remove('show');
     }
   };
@@ -1544,167 +1934,132 @@
   document.getElementById('rpOpenClose').onclick = () => document.getElementById('rpOpenModal').classList.remove('show');
 
   document.getElementById('patCancel').onclick = () => patModal.classList.remove('show');
-
   document.getElementById('openPatEditBtn').onclick = () => {
     patEditTextarea.value = getAllPatCards().join('\n');
     patModal.classList.remove('show');
     patEditModal.classList.add('show');
   };
-
-  document.getElementById('patEditCancel').onclick = () => {
-    patEditModal.classList.remove('show');
-  };
-
+  document.getElementById('patEditCancel').onclick = () => patEditModal.classList.remove('show');
   document.getElementById('patEditSave').onclick = () => {
     const lines = patEditTextarea.value.split('\n').map(s => s.trim()).filter(Boolean);
     if (!lines.length) return alert('拍一拍字卡不能为空');
-
     patGroups[currentGroup] = lines;
     Object.keys(patGroups).forEach(name => {
       if (name !== currentGroup) patGroups[name] = lines.slice();
     });
-
     saveAll();
-    refreshPatPreview();
     patEditModal.classList.remove('show');
     alert('拍一拍字卡已保存');
   };
 
-  // 备份功能
-  function bytesOf(str) {
-    try {
-      return new Blob([str]).size;
-    } catch (e) {
-      return str.length;
-    }
-  }
-
+  // 数据管理页
   function formatBytes(bytes) {
-    if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-  }
-
-  function collectFullBackup() {
-    return {
-      type: 'full',
-      version: 1,
-      exportedAt: new Date().toISOString(),
-      data: {
-        groups,
-        patGroups,
-        emojiGroups,
-        currentGroup,
-        chat,
-        title,
-        delayRange,
-        countRange,
-        taAvatar,
-        meAvatar,
-        bgImg,
-        activeCfg,
-        rpCfg,
-        extraCfg
-      }
-    };
+    if (bytes === 0) return '0 B';
+    const k = 1024;
+    const sizes = ['B', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return (bytes / Math.pow(k, i)).toFixed(1) + ' ' + sizes[i];
   }
 
   function updateStorageStats() {
-    const chatStr = JSON.stringify(chat);
-    const mediaStr = JSON.stringify({ taAvatar, meAvatar, bgImg });
-    const full = collectFullBackup();
-    const fullStr = JSON.stringify(full.data);
+    const chatStr = localStorage.getItem(STORAGE_CHAT) || '[]';
+    const settingsStr =
+      (localStorage.getItem(STORAGE_TITLE) || '') +
+      (localStorage.getItem(STORAGE_DELAY) || '') +
+      (localStorage.getItem(STORAGE_COUNT) || '') +
+      (localStorage.getItem(STORAGE_ACTIVE) || '') +
+      (localStorage.getItem(STORAGE_RP_CFG) || '') +
+      (localStorage.getItem(STORAGE_CARDS_GROUPS) || '') +
+      (localStorage.getItem(STORAGE_PAT_GROUPS) || '') +
+      (localStorage.getItem(STORAGE_EMOJI_GROUPS) || '');
+    const mediaStr =
+      (localStorage.getItem(STORAGE_TA_AVATAR) || '') +
+      (localStorage.getItem(STORAGE_ME_AVATAR) || '') +
+      (localStorage.getItem(STORAGE_BG) || '');
 
-    const chatBytes = bytesOf(chatStr);
-    const mediaBytes = bytesOf(mediaStr);
-    const settingsBytes = Math.max(0, bytesOf(fullStr) - chatBytes - mediaBytes);
-    const totalBytes = bytesOf(localStorage.getItem('my_chat_v1') || '') +
-      bytesOf(localStorage.getItem('my_cards_groups_v2') || '') +
-      bytesOf(localStorage.getItem('my_pat_groups_v1') || '') +
-      bytesOf(localStorage.getItem('my_emoji_groups_v1') || '') +
-      bytesOf(localStorage.getItem('my_ta_avatar_v1') || '') +
-      bytesOf(localStorage.getItem('my_me_avatar_v1') || '') +
-      bytesOf(localStorage.getItem('my_bg_v1') || '');
-
-    const maxBytes = 5 * 1024 * 1024;
-    const percent = Math.min(100, (totalBytes / maxBytes) * 100);
+    const chatBytes = new Blob([chatStr]).size;
+    const settingsBytes = new Blob([settingsStr]).size;
+    const mediaBytes = new Blob([mediaStr]).size;
+    const total = chatBytes + settingsBytes + mediaBytes;
+    const estimatedMax = 5 * 1024 * 1024;
 
     document.getElementById('chatSizeText').textContent = formatBytes(chatBytes);
     document.getElementById('settingsSizeText').textContent = formatBytes(settingsBytes);
     document.getElementById('mediaSizeText').textContent = formatBytes(mediaBytes);
-    document.getElementById('totalStorageText').textContent =
-      `${formatBytes(totalBytes)} / ~5 MB (${percent.toFixed(2)}%)`;
-    document.getElementById('storageBarInner').style.width = percent + '%';
+    document.getElementById('storageUsageText').textContent =
+      `${formatBytes(total)} / ~5 MB (${((total / estimatedMax) * 100).toFixed(1)}%)`;
+    document.getElementById('storageProgressBar').style.width =
+      Math.min(100, (total / estimatedMax) * 100) + '%';
   }
 
-  function downloadJson(filename, obj) {
-    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }
-
-  document.getElementById('exportFullBtn').onclick = () => {
-    const backup = collectFullBackup();
-    const name = `chat-full-backup-${Date.now()}.json`;
-    downloadJson(name, backup);
+  document.getElementById('exportAllBtn').onclick = () => {
+    const data = {
+      chat,
+      title,
+      delayRange,
+      countRange,
+      taAvatar,
+      meAvatar,
+      bgImg,
+      activeCfg,
+      rpCfg,
+      extraCfg,
+      groups,
+      patGroups,
+      emojiGroups,
+      hiddenCards,
+      disabledGroups
+    };
+    downloadJson(data, 'chat-full-backup.json');
   };
 
   document.getElementById('exportChatBtn').onclick = () => {
-    const backup = {
-      type: 'chat',
-      version: 1,
-      exportedAt: new Date().toISOString(),
-      data: chat
-    };
-    const name = `chat-records-${Date.now()}.json`;
-    downloadJson(name, backup);
+    downloadJson({ chat }, 'chat-messages-backup.json');
   };
 
-  document.getElementById('importFullFile').addEventListener('change', e => {
+  document.getElementById('importAllBtn').onclick = () => {
+    document.getElementById('importAllFile').click();
+  };
+  document.getElementById('importChatBtn').onclick = () => {
+    document.getElementById('importChatFile').click();
+  };
+
+  document.getElementById('importAllFile').addEventListener('change', e => {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(reader.result);
-        if (!parsed || parsed.type !== 'full' || !parsed.data) {
-          return alert('不是有效的全量备份文件');
-        }
-        const d = parsed.data;
-        groups = d.groups || groups;
-        patGroups = d.patGroups || patGroups;
-        emojiGroups = d.emojiGroups || emojiGroups;
-        currentGroup = d.currentGroup || Object.keys(groups)[0];
-        chat = d.chat || [];
-        title = d.title || 'TA';
-        delayRange = d.delayRange || delayRange;
-        countRange = d.countRange || countRange;
-        taAvatar = d.taAvatar || '';
-        meAvatar = d.meAvatar || '';
-        bgImg = d.bgImg || '';
-        activeCfg = d.activeCfg || activeCfg;
-        rpCfg = d.rpCfg || rpCfg;
-        extraCfg = d.extraCfg || extraCfg;
+        const d = JSON.parse(reader.result);
+        if (Array.isArray(d.chat)) chat = d.chat;
+        if (typeof d.title === 'string') title = d.title;
+        if (d.delayRange) delayRange = d.delayRange;
+        if (d.countRange) countRange = d.countRange;
+        if (typeof d.taAvatar === 'string') taAvatar = d.taAvatar;
+        if (typeof d.meAvatar === 'string') meAvatar = d.meAvatar;
+        if (typeof d.bgImg === 'string') bgImg = d.bgImg;
+        if (d.activeCfg) activeCfg = d.activeCfg;
+        if (d.rpCfg) rpCfg = d.rpCfg;
+        if (d.extraCfg) extraCfg = d.extraCfg;
+        if (d.groups) groups = d.groups;
+        if (d.patGroups) patGroups = d.patGroups;
+        if (d.emojiGroups) emojiGroups = d.emojiGroups;
+        if (d.hiddenCards) hiddenCards = d.hiddenCards;
+        if (d.disabledGroups) disabledGroups = d.disabledGroups;
+
+        currentGroup = Object.keys(groups)[0] || '默认分组';
         saveAll();
         titleEl.textContent = title;
-        render();
-        renderGroupChips();
-        refreshPatPreview();
+        renderChat();
         updateStorageStats();
-        scheduleActive();
+        renderLibrary();
         alert('全量备份已恢复');
       } catch (err) {
-        alert('恢复失败：文件格式不对');
+        alert('全量备份文件解析失败');
       }
-      e.target.value = '';
     };
     reader.readAsText(file);
+    e.target.value = '';
   });
 
   document.getElementById('importChatFile').addEventListener('change', e => {
@@ -1713,30 +2068,35 @@
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(reader.result);
-        let newChat = null;
-        if (parsed && parsed.type === 'chat' && Array.isArray(parsed.data)) {
-          newChat = parsed.data;
-        } else if (Array.isArray(parsed)) {
-          newChat = parsed;
+        const d = JSON.parse(reader.result);
+        if (Array.isArray(d.chat)) {
+          chat = d.chat;
+          saveAll();
+          renderChat();
+          updateStorageStats();
+          alert('聊天记录已恢复');
+        } else {
+          alert('聊天备份文件格式不对');
         }
-        if (!newChat) return alert('不是有效的聊天记录备份文件');
-        chat = newChat;
-        saveAll();
-        render();
-        updateStorageStats();
-        alert('聊天记录已恢复');
       } catch (err) {
-        alert('恢复失败：文件格式不对');
+        alert('聊天备份文件解析失败');
       }
-      e.target.value = '';
     };
     reader.readAsText(file);
+    e.target.value = '';
   });
 
-  render();
-  renderGroupChips();
-  updateStorageStats();
+  document.getElementById('dataClearChatBtn').onclick = () => {
+    if (confirm('确定清空聊天记录吗？')) {
+      chat = [];
+      saveAll();
+      renderChat();
+      updateStorageStats();
+    }
+  };
+
+  renderChat();
+  renderLibrary();
   scheduleActive();
 
   if ('serviceWorker' in navigator) {
